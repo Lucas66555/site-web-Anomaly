@@ -50,6 +50,6 @@ L'installateur n'étant pas signé numériquement, Windows affichera « Windows 
 
 | Dépôt | Contenu |
 |---|---|
-| `anomaly-navigateur` | Code source du navigateur (privé) |
+| `proget-anomaly-pour-terminal` | Code source du navigateur (privé) |
 | [`anomaly-releases`](https://github.com/Lucas66555/anomaly-releases) | Installateurs Windows publiés |
 | `site-web-Anomaly` (celui-ci) | Ce site, en ligne sur https://navigateuranomaly.netlify.app |
