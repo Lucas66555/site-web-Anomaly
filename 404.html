@@ -1,20 +1,33 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="sombre">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page introuvable — Anomaly</title>
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e0f13">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preload" href="/polices/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
+<script src="/theme.js"></script>
 </head>
 <body>
-  <main class="page-simple">
-    <div class="conteneur etroit">
-      <p class="surtitre">Erreur 404</p>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="logo" viewBox="0 0 256 256"><polygon points="128,10 239,73 239,183 128,246 17,183 17,73" stroke-width="14"/><circle cx="128" cy="128" r="52" fill="none" stroke-width="14"/><circle cx="128" cy="128" r="15" fill="currentColor" stroke="none"/><path d="M128 56v28M128 172v28M56 128h28M172 128h28" stroke-width="12" stroke-linecap="round"/></symbol>
+    <symbol id="i-accueil" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></symbol>
+    <symbol id="i-precedent" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></symbol>
+  </svg>
+
+  <main class="page-erreur">
+    <div class="fond-decor" aria-hidden="true"></div>
+    <div class="erreur">
+      <div class="illustration"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg></div>
       <h1>Anomalie détectée : cette page n’existe pas</h1>
-      <p>L’adresse demandée est introuvable. Elle a peut-être été déplacée ou mal saisie.</p>
-      <p><a class="bouton" href="/">Retour à l’accueil</a></p>
+      <p>L’adresse demandée est introuvable sur ce site. Elle a peut-être été déplacée ou mal saisie.</p>
+      <div class="boutons">
+        <a class="bouton principal" href="/"><svg class="ic" aria-hidden="true"><use href="#i-accueil"/></svg>Retour à l’accueil</a>
+      </div>
+      <p class="code-erreur mono">ERREUR 404 · PAGE INTROUVABLE</p>
     </div>
   </main>
 </body>
