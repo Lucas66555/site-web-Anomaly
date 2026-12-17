@@ -170,7 +170,6 @@ details p { padding: 0 20px 18px; margin: 0; color: var(--texte-doux); }
 .page-simple h1 { font-size: 2rem; }
 .page-simple h2 { font-size: 1.2rem; margin-top: 2em; }
 .page-simple p, .page-simple li { color: var(--texte-doux); }
-.avertissement-champ { color: #f0c46a; }
 
 /* --- Animation d'apparition (désactivée si l'utilisateur le demande) --- */
 .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.5s ease, transform 0.5s ease; }
