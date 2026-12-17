@@ -39,6 +39,14 @@ L'installateur n'étant pas signé numériquement, Windows affichera « Windows 
 
 Les captures de `captures/` viennent de la vraie application, avec des données d'exemple (serveur, favoris, serveurs Discord). Pour les refaire après un changement d'interface, garde les mêmes noms de fichiers et une taille de 1800 × 1125 pixels (vignettes `-mini` : 480 × 300).
 
+Chaque capture existe en deux versions : thème sombre (`accueil.webp`) et thème clair (`accueil-clair.webp`). Le site affiche celle qui correspond au thème choisi par le visiteur.
+
+## Apparence du site
+
+Le site reprend la direction artistique du navigateur : mêmes couleurs, mêmes polices, mêmes composants (cartes, boutons, badges SCP). Si tu modifies les couleurs de l'application (`pages/theme.css` dans le dépôt du navigateur), reporte-les en haut de `style.css`.
+
+Comme dans le navigateur, le visiteur peut passer en thème clair ou sombre et choisir une couleur d'accent. Ce choix est enregistré dans son navigateur (stockage local) et n'est jamais envoyé à un serveur. C'est `theme.js` qui l'applique avant l'affichage de la page, pour éviter un clignement.
+
 ## Contenu du dossier
 
 | Fichier | Rôle |
@@ -48,6 +56,7 @@ Les captures de `captures/` viennent de la vraie application, avec des données 
 | `404.html` | Page d'erreur |
 | `config.js` | **Le seul fichier à modifier à chaque version** |
 | `style.css`, `script.js` | Mise en forme et comportement |
+| `theme.js` | Thème clair ou sombre et couleur d'accent choisis par le visiteur |
 | `logo.svg`, `favicon.svg` | Logo |
 | `captures/` | Captures d'écran du navigateur (WebP) et image d'aperçu pour les réseaux sociaux |
 | `polices/` | Polices Inter et JetBrains Mono, hébergées sur le site (licence SIL OFL) |

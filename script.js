@@ -4,6 +4,7 @@
   var cfg = window.ANOMALY_CONFIG || {};
   var url = (cfg.downloadUrl || '').trim();
   var disponible = url.length > 0;
+  var apparence = window.AnomalyApparence;
 
   document.documentElement.classList.add('js');
 
@@ -48,6 +49,17 @@
   document.querySelectorAll('[data-avant-1-1]').forEach(function (el) { el.hidden = sortie11; });
   document.querySelectorAll('[data-apres-1-1]').forEach(function (el) { el.hidden = !sortie11; });
 
+  // --- Notification, comme dans le navigateur ---
+  var notification = document.getElementById('notification');
+  var minuterie;
+  function notifier(texte) {
+    if (!notification) return;
+    notification.querySelector('span').textContent = texte;
+    notification.classList.add('visible');
+    clearTimeout(minuterie);
+    minuterie = setTimeout(function () { notification.classList.remove('visible'); }, 2200);
+  }
+
   // --- Empreinte SHA-256 ---
   var sha = (cfg.sha256 || '').trim();
   if (sha) {
@@ -59,13 +71,11 @@
       bloc.hidden = false;
     }
     if (copier && navigator.clipboard) {
-      var texteCopier = copier.querySelector('span') || copier;
       copier.addEventListener('click', function () {
         navigator.clipboard.writeText(sha).then(function () {
-          texteCopier.textContent = 'Copié';
-          setTimeout(function () { texteCopier.textContent = 'Copier'; }, 1800);
+          notifier('Empreinte copiée');
         }).catch(function () {
-          texteCopier.textContent = 'Copie impossible';
+          notifier('Copie impossible : sélectionne l’empreinte à la main');
         });
       });
     } else if (copier) {
@@ -73,23 +83,92 @@
     }
   }
 
-  // --- Galerie de captures ---
-  var grande = document.getElementById('galerie-image');
-  var vignettes = document.querySelectorAll('.vignette');
-  if (grande) {
-    vignettes.forEach(function (v) {
-      v.addEventListener('click', function (e) {
-        if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
-        e.preventDefault();
-        grande.src = v.getAttribute('href');
-        grande.alt = v.getAttribute('data-alt') || '';
-        vignettes.forEach(function (autre) {
-          autre.classList.toggle('actif', autre === v);
-          if (autre === v) autre.setAttribute('aria-current', 'true');
-          else autre.removeAttribute('aria-current');
-        });
-      });
+  // --- Captures : version sombre ou claire selon le thème du site ---
+  function themeActuel() {
+    return document.documentElement.getAttribute('data-theme') === 'clair' ? 'clair' : 'sombre';
+  }
+  function majCaptures() {
+    var theme = themeActuel();
+    document.querySelectorAll('img.capture-theme').forEach(function (img) {
+      var src = img.getAttribute('data-' + theme);
+      if (src && img.getAttribute('src') !== src) img.setAttribute('src', src);
     });
+  }
+
+  // --- Galerie de la version 1.1 ---
+  var grande = document.getElementById('galerie-image');
+  var choixGalerie = document.querySelectorAll('.galerie .segment');
+  choixGalerie.forEach(function (lien) {
+    lien.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0 || !grande) return;
+      e.preventDefault();
+      var nom = lien.getAttribute('data-capture');
+      grande.setAttribute('data-sombre', 'captures/' + nom + '.webp');
+      grande.setAttribute('data-clair', 'captures/' + nom + '-clair.webp');
+      grande.alt = lien.getAttribute('data-alt') || '';
+      choixGalerie.forEach(function (autre) {
+        var actif = autre === lien;
+        autre.classList.toggle('actif', actif);
+        if (actif) autre.setAttribute('aria-current', 'true');
+        else autre.removeAttribute('aria-current');
+      });
+      majCaptures();
+    });
+  });
+
+  // --- Thème et couleur d'accent ---
+  function majReglages() {
+    if (!apparence) return;
+    var etat = apparence.etat();
+    document.querySelectorAll('[data-theme-choix]').forEach(function (b) {
+      var actif = b.getAttribute('data-theme-choix') === etat.choix;
+      b.classList.toggle('actif', actif);
+      b.setAttribute('aria-pressed', actif ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-accent]').forEach(function (b) {
+      var actif = b.getAttribute('data-accent') === etat.accent;
+      b.classList.toggle('actif', actif);
+      b.setAttribute('aria-pressed', actif ? 'true' : 'false');
+    });
+    var bouton = document.getElementById('bouton-theme');
+    if (bouton) {
+      var texte = etat.theme === 'clair' ? 'Passer au thème sombre' : 'Passer au thème clair';
+      bouton.setAttribute('aria-label', texte);
+      bouton.setAttribute('title', texte);
+    }
+  }
+  if (apparence) {
+    var boutonTheme = document.getElementById('bouton-theme');
+    if (boutonTheme) {
+      boutonTheme.addEventListener('click', function () {
+        apparence.definirTheme(themeActuel() === 'clair' ? 'sombre' : 'clair');
+      });
+    }
+    document.querySelectorAll('[data-theme-choix]').forEach(function (b) {
+      b.addEventListener('click', function () { apparence.definirTheme(b.getAttribute('data-theme-choix')); });
+    });
+    document.querySelectorAll('[data-accent]').forEach(function (b) {
+      b.addEventListener('click', function () { apparence.definirAccent(b.getAttribute('data-accent')); });
+    });
+  }
+  document.addEventListener('anomaly:apparence', function () { majCaptures(); majReglages(); });
+  majCaptures();
+  majReglages();
+
+  // --- Lien actif de l'en-tête selon la section visible ---
+  var liensNav = document.querySelectorAll('.lien-nav');
+  if (liensNav.length && 'IntersectionObserver' in window) {
+    var parId = {};
+    liensNav.forEach(function (l) { parId[l.getAttribute('href').slice(1)] = l; });
+    var suivi = new IntersectionObserver(function (entrees) {
+      entrees.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        liensNav.forEach(function (l) { l.classList.remove('actif'); });
+        var lien = parId[e.target.id];
+        if (lien) lien.classList.add('actif');
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('main > section[id]').forEach(function (s) { suivi.observe(s); });
   }
 
   // --- Avertissement si le visiteur n'est pas sous Windows ---
