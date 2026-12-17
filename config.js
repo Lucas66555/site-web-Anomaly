@@ -14,9 +14,9 @@ window.ANOMALY_CONFIG = {
   // Empreinte SHA-256 du fichier (facultatif mais recommandé : elle permet aux
   // visiteurs de vérifier que le fichier n'a pas été modifié).
   // Calcul sous Windows :  certutil -hashfile "Anomaly-Setup-1.0.0.exe" SHA256
-  sha256: "",
+  sha256: "592ef8b89e01ce9d0c48ec77ae268dfea2c4b6691dddceac90bcbbc0fdeba610",
 
   // Informations facultatives affichées sous le bouton
-  taille: "",       // ex. "85 Mo"
-  dateSortie: ""    // ex. "15 novembre 2026"
+  taille: "115 Mo",       // ex. "85 Mo"
+  dateSortie: "17 novembre 2026"    // ex. "15 novembre 2026"
 };
