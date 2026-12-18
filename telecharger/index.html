@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="sombre">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Télécharger Anomaly pour Windows — Anomaly</title>
+<meta name="description" content="Télécharge Anomaly, le navigateur gratuit des communautés RP et SCP, pour Windows 10 et 11 : installateur, guide en trois étapes et vérification du fichier.">
+<meta name="theme-color" content="#0e0f13">
+<link rel="canonical" href="https://navigateuranomaly.netlify.app/telecharger/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Anomaly">
+<meta property="og:url" content="https://navigateuranomaly.netlify.app/telecharger/">
+<meta property="og:title" content="Télécharger Anomaly pour Windows — Anomaly">
+<meta property="og:description" content="Télécharge Anomaly, le navigateur gratuit des communautés RP et SCP, pour Windows 10 et 11 : installateur, guide en trois étapes et vérification du fichier.">
+<meta property="og:image" content="https://navigateuranomaly.netlify.app/captures/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Page d’accueil du navigateur Anomaly">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preload" href="/polices/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/theme.js"></script>
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <div class="conteneur entete-interieur">
+      <a class="marque" href="/" aria-label="Anomaly, page d’accueil"><svg class="logo" aria-hidden="true"><use href="/icones.svg#logo"/></svg><span>Anomaly</span></a>
+      <nav class="nav" aria-label="Navigation principale">
+        <a class="lien-nav" href="/fonctionnalites/"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-blocs"/></svg><span>Fonctionnalités</span></a>
+        <a class="lien-nav" href="/nouveautes/"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-nouvelle"/></svg><span>Nouveautés</span></a>
+        <a class="lien-nav" href="/feuille-de-route/"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-route"/></svg><span>Feuille de route</span></a>
+        <a class="lien-nav" href="/faq/"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-aide"/></svg><span>FAQ</span></a>
+      </nav>
+      <div class="actions-entete">
+        <button type="button" class="bouton-icone js-seulement" id="bouton-theme" aria-label="Changer de thème" title="Changer de thème">
+          <svg class="ic si-sombre" aria-hidden="true"><use href="/icones.svg#i-soleil"/></svg>
+          <svg class="ic si-clair" aria-hidden="true"><use href="/icones.svg#i-lune"/></svg>
+        </button>
+        <a class="bouton principal bouton-entete" href="/telecharger/" aria-current="page"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-telechargement"/></svg><span class="label">Télécharger</span></a>
+        <button type="button" class="bouton-icone bouton-menu" id="bouton-menu" aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu">
+          <svg class="ic si-ferme" aria-hidden="true"><use href="/icones.svg#i-menu"/></svg>
+          <svg class="ic si-ouvert" aria-hidden="true"><use href="/icones.svg#i-fermer"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu-mobile" id="menu-mobile" hidden>
+    <nav class="conteneur menu-interieur" aria-label="Menu">
+      <ul class="liste-menu">
+        <li><a class="lien-menu" href="/">
+          <span class="pastille"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-accueil"/></svg></span>
+          <span class="lien-menu-texte"><span class="lien-menu-titre">Accueil</span><span class="lien-menu-desc">Présentation d’Anomaly</span></span>
+          <svg class="ic fleche" aria-hidden="true"><use href="/icones.svg#i-suivant"/></svg>
+        </a></li>
+        <li><a class="lien-menu" href="/fonctionnalites/">
+          <span class="pastille"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-blocs"/></svg></span>
+          <span class="lien-menu-texte"><span class="lien-menu-titre">Fonctionnalités</span><span class="lien-menu-desc">Tout ce qu’Anomaly sait faire</span></span>
+          <svg class="ic fleche" aria-hidden="true"><use href="/icones.svg#i-suivant"/></svg>
+        </a></li>
+        <li><a class="lien-menu" href="/nouveautes/">
+          <span class="pastille"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-nouvelle"/></svg></span>
+          <span class="lien-menu-texte"><span class="lien-menu-titre">Nouveautés</span><span class="lien-menu-desc">La version 1.1 et l’historique</span></span>
+          <svg class="ic fleche" aria-hidden="true"><use href="/icones.svg#i-suivant"/></svg>
+        </a></li>
+        <li><a class="lien-menu" href="/telecharger/" aria-current="page">
+          <span class="pastille"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-telechargement"/></svg></span>
+          <span class="lien-menu-texte"><span class="lien-menu-titre">Télécharger</span><span class="lien-menu-desc">Installer Anomaly sur Windows</span></span>
+          <svg class="ic fleche" aria-hidden="true"><use href="/icones.svg#i-suivant"/></svg>
+        </a></li>
+        <li><a class="lien-menu" href="/faq/">
+          <span class="pastille"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-aide"/></svg></span>
+          <span class="lien-menu-texte"><span class="lien-menu-titre">FAQ</span><span class="lien-menu-desc">Les questions fréquentes</span></span>
+          <svg class="ic fleche" aria-hidden="true"><use href="/icones.svg#i-suivant"/></svg>
+        </a></li>
+        <li><a class="lien-menu" href="/feuille-de-route/">
+          <span class="pastille"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-route"/></svg></span>
+          <span class="lien-menu-texte"><span class="lien-menu-titre">Feuille de route</span><span class="lien-menu-desc">Ce qui est prévu ensuite</span></span>
+          <svg class="ic fleche" aria-hidden="true"><use href="/icones.svg#i-suivant"/></svg>
+        </a></li>
+      </ul>
+      <div class="menu-pied">
+        <div class="menu-theme"><span>Thème</span>
+        <div class="segments petits" role="group" aria-label="Thème">
+          <button type="button" class="segment" data-theme-choix="sombre"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-lune"/></svg>Sombre</button>
+          <button type="button" class="segment" data-theme-choix="clair"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-soleil"/></svg>Clair</button>
+          <button type="button" class="segment" data-theme-choix="systeme"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-ecran"/></svg>Système</button>
+        </div>
+        </div>
+        <a class="bouton principal grand" href="/telecharger/"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-telechargement"/></svg><span>Télécharger Anomaly</span></a>
+      </div>
+    </nav>
+  </div>
+
+  <main id="contenu">
+    <section class="tete-page">
+      <div class="fond-decor" aria-hidden="true"></div>
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane"><ol><li><a href="/">Accueil</a></li><li aria-current="page">Télécharger</li></ol></nav>
+        <div class="entete-section">
+          <span class="pastille-titre"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-telechargement"/></svg></span>
+          <div>
+            <h1 class="titre-page">Télécharger Anomaly</h1>
+            <p class="sous-titre">Gratuit, pour Windows 10 et 11 (64 bits).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="conteneur">
+        <div class="bloc-statut">
+        <div class="carte statut">
+          <div class="identite">
+            <span class="pastille-statut"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-ecran"/></svg></span>
+            <div>
+              <p class="nom">Anomaly pour Windows</p>
+              <p class="etat"><span class="point-statut en-ligne"></span>Disponible · Windows 10 et 11</p>
+            </div>
+          </div>
+          <div class="mesures">
+            <div class="mesure"><p class="libelle">Version</p><p class="valeur mono" data-version>1.1.1</p></div>
+            <div class="mesure" data-size-wrap hidden><p class="libelle">Taille</p><p class="valeur" data-size></p></div>
+            <div class="mesure" data-date-wrap hidden><p class="libelle">Sortie</p><p class="valeur petite" data-date></p></div>
+          </div>
+          <a class="bouton principal grand" href="/telecharger/" data-download>
+            <svg class="ic" aria-hidden="true"><use href="/icones.svg#i-telechargement"/></svg><span class="label">Télécharger</span>
+          </a>
+        </div>
+        <p class="note-os" id="note-os" hidden><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-info"/></svg><span>Anomaly est un logiciel pour ordinateur Windows : il ne s’installe pas sur ce système. Tu peux revenir sur cette page depuis ton PC.</span></p>
+        <noscript><p class="note-os">Active JavaScript pour afficher le lien de téléchargement.</p></noscript>
+        </div>
+
+        <div class="titre-section"><h2 class="titre-section-texte">Installer en trois étapes</h2></div>
+        <ol class="etapes">
+          <li class="etape">
+            <p class="numero-etape">Étape 01</p>
+            <h3>Télécharge l’installateur</h3>
+            <p>Le fichier s’appelle <code>Anomaly-Setup</code> et se termine par <code>.exe</code>.</p>
+            <a class="bouton principal" href="/telecharger/" data-download><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-telechargement"/></svg><span class="label">Télécharger Anomaly</span></a>
+          </li>
+          <li class="etape">
+            <p class="numero-etape">Étape 02</p>
+            <h3>Lance-le</h3>
+            <p>Double-clique sur le fichier et suis l’assistant : tu peux choisir le dossier d’installation et créer un raccourci sur le Bureau. L’installation se fait pour ton compte utilisateur.</p>
+          </li>
+          <li class="etape">
+            <p class="numero-etape">Étape 03</p>
+            <h3>Si Windows affiche un avertissement</h3>
+            <p>L’installateur n’est pas encore signé numériquement (un certificat de signature est payant), donc SmartScreen peut afficher « Windows a protégé votre ordinateur ». Si tu as téléchargé le fichier depuis ce site, clique sur <strong>Informations complémentaires</strong>, puis sur <strong>Exécuter quand même</strong>.</p>
+          </li>
+        </ol>
+
+        <div class="carte verification" id="verification" hidden>
+          <div class="reglage">
+            <div class="texte">
+              <h2 class="titre-reglage"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-valider"/></svg>Vérifier ton fichier (facultatif)</h2>
+              <p class="aide">Compare l’empreinte SHA-256 de ton téléchargement avec celle-ci. Si elles diffèrent, ne lance pas le fichier.</p>
+            </div>
+          </div>
+          <div class="sha-ligne">
+            <code id="sha-valeur"></code>
+            <button type="button" class="bouton" id="sha-copier"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-copier"/></svg><span>Copier</span></button>
+          </div>
+          <p class="aide">Sous Windows, ouvre un terminal dans ton dossier de téléchargements et tape : <code>certutil -hashfile Anomaly-Setup-<span data-version>1.1.1</span>.exe SHA256</code></p>
+        </div>
+
+        <div class="grille-cartes trois grille-infos">
+          <article class="carte-info reveal">
+            <span class="pastille"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-ecran"/></svg></span>
+            <h3>Configuration</h3>
+            <p>Windows 10 ou 11, 64 bits. Le téléchargement pèse <span data-size>114 Mo</span>. Pas de version pour Mac, Linux ni téléphone pour l’instant.</p>
+          </article>
+          <article class="carte-info reveal">
+            <span class="pastille"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-recharger"/></svg></span>
+            <h3>Mettre à jour</h3>
+            <p>Télécharge la nouvelle version et installe-la par-dessus : onglets, favoris, historique et réglages sont conservés. Depuis la 1.1, Anomaly te prévient quand une version sort.</p>
+          </article>
+          <article class="carte-info reveal">
+            <span class="pastille"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-fichier"/></svg></span>
+            <h3>Désinstaller</h3>
+            <p>Comme n’importe quel logiciel : Paramètres Windows → Applications → Anomaly → Désinstaller.</p>
+          </article>
+        </div>
+        <p class="aide toutes-versions">Anciennes versions et notes de version sur <a href="https://github.com/Lucas66555/anomaly-releases/releases" rel="noopener">GitHub</a>.</p>
+      </div>
+    </section>
+
+    <section class="suite">
+      <div class="conteneur">
+        <div class="carte suite-carte">
+          <div class="suite-texte">
+            <p class="surtitre">Et ensuite ?</p>
+            <h2>Une question avant d’installer ?</h2>
+            <p>Données, extensions, avertissement de Windows, Netflix : la FAQ répond aux questions les plus courantes.</p>
+          </div>
+          <div class="suite-actions"><a class="bouton principal grand" href="/faq/"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-aide"/></svg><span>Lire la FAQ</span></a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur pied-grille">
+      <div class="pied-marque">
+        <a class="marque" href="/"><svg class="logo" aria-hidden="true"><use href="/icones.svg#logo"/></svg><span>Anomaly</span></a>
+        <p>Le navigateur Windows des communautés RP et SCP. Projet indépendant, non affilié à la SCP Foundation.</p>
+      </div>
+      <nav class="pied-colonne" aria-labelledby="pied-decouvrir">
+        <p class="pied-titre" id="pied-decouvrir">Découvrir</p>
+        <ul><li><a href="/">Accueil</a></li><li><a href="/fonctionnalites/">Fonctionnalités</a></li><li><a href="/nouveautes/">Nouveautés</a></li><li><a href="/feuille-de-route/">Feuille de route</a></li></ul>
+      </nav>
+      <nav class="pied-colonne" aria-labelledby="pied-aide">
+        <p class="pied-titre" id="pied-aide">Aide</p>
+        <ul><li><a href="/telecharger/">Télécharger</a></li><li><a href="/telecharger/#verification">Vérifier son fichier</a></li><li><a href="/faq/">FAQ</a></li></ul>
+      </nav>
+      <nav class="pied-colonne" aria-labelledby="pied-projet">
+        <p class="pied-titre" id="pied-projet">Projet</p>
+        <ul><li><a href="https://github.com/Lucas66555/anomaly-releases/releases" rel="noopener">Versions sur GitHub<svg class="ic mini" aria-hidden="true"><use href="/icones.svg#i-externe"/></svg></a></li><li><a href="/mentions.html">Mentions légales et licences</a></li></ul>
+      </nav>
+    </div>
+    <div class="conteneur pied-bas">
+      <p>© <span id="annee">2026</span> Anomaly</p>
+      <p>Dernière version : <span class="mono" data-version>1.1.1</span></p>
+    </div>
+  </footer>
+
+  <div class="notification" id="notification" role="status" aria-live="polite"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-valider"/></svg><span></span></div>
+
+  <script src="/config.js"></script>
+  <script src="/script.js"></script>
+</body>
+</html>

@@ -27,9 +27,11 @@ Le fichier `.exe` se crée avec `creer-installateur.bat` sur un PC Windows, ou s
 
 ## À chaque nouvelle version
 
-Modifie dans `config.js` : `version`, `downloadUrl`, `sha256`, éventuellement `taille` et `dateSortie`. Rien d'autre.
+Modifie dans `config.js` : `version`, `downloadUrl`, `sha256`, éventuellement `taille` et `dateSortie`. Toutes les pages affichent alors la nouvelle version, le bon lien et la bonne empreinte.
 
-La section « Version 1.1 » et la légende de la capture principale s'adaptent toutes seules : tant que `version` est inférieure à `1.1.0`, elles indiquent « en préparation » et rappellent la version téléchargeable ; dès que `version` vaut `1.1.0` ou plus, elles indiquent « disponible ».
+Facultatif : ajoute la nouvelle version en haut de l'« Historique des versions », dans `nouveautes/index.html`, et passe le badge « Actuelle » sur elle.
+
+La page Nouveautés et la légende de la capture de l'accueil s'adaptent toutes seules : tant que `version` est inférieure à `1.1.0`, elles indiquent « en préparation » ; dès que `version` vaut `1.1.0` ou plus, elles indiquent « disponible ».
 
 ## Avertissement Windows SmartScreen
 
@@ -47,21 +49,42 @@ Le site reprend la direction artistique du navigateur : mêmes couleurs, mêmes 
 
 Comme dans le navigateur, le visiteur peut passer en thème clair ou sombre et choisir une couleur d'accent. Ce choix est enregistré dans son navigateur (stockage local) et n'est jamais envoyé à un serveur. C'est `theme.js` qui l'applique avant l'affichage de la page, pour éviter un clignement.
 
+## Les pages du site
+
+Chaque sujet a sa page, dans son propre dossier (l'adresse se termine par `/`) :
+
+| Adresse | Fichier | Contenu |
+|---|---|---|
+| `/` | `index.html` | Accueil : présentation, bouton de téléchargement, liens vers les autres pages |
+| `/fonctionnalites/` | `fonctionnalites/index.html` | Ce que fait Anomaly, avec captures |
+| `/nouveautes/` | `nouveautes/index.html` | La version 1.1, galerie, essai des thèmes, historique des versions |
+| `/telecharger/` | `telecharger/index.html` | Téléchargement, installation en trois étapes, vérification du fichier |
+| `/faq/` | `faq/index.html` | Questions fréquentes (chaque question a son ancre, par exemple `/faq/#telephone`) |
+| `/feuille-de-route/` | `feuille-de-route/index.html` | Ce qui est prévu et ce qui est déjà livré |
+| `/mentions.html` | `mentions.html` | Mentions légales et licences |
+
+Les anciens liens de la page unique (`…/#faq`, `…/#installation`…) redirigent vers la bonne page, et `/download` mène à `/telecharger/`.
+
+**L'en-tête, le menu et le pied de page sont recopiés dans chaque page.** Pour ajouter une page ou changer un lien du menu, fais la même modification dans les sept fichiers HTML, et ajoute la page à `sitemap.xml`.
+
+Sur téléphone et tablette (moins de 960 pixels de large), le menu de l'en-tête est remplacé par un bouton ☰ qui ouvre la liste des pages.
+
 ## Contenu du dossier
 
 | Fichier | Rôle |
 |---|---|
-| `index.html` | Page principale : présentation, nouveautés de la 1.1, installation, FAQ |
+| `index.html` et les dossiers de pages | Les pages (voir ci-dessus) |
 | `mentions.html` | Mentions légales et licences |
 | `404.html` | Page d'erreur |
 | `config.js` | **Le seul fichier à modifier à chaque version** |
 | `style.css`, `script.js` | Mise en forme et comportement |
-| `theme.js` | Thème clair ou sombre et couleur d'accent choisis par le visiteur |
+| `theme.js` | Thème clair ou sombre et couleur d'accent choisis par le visiteur, redirection des anciens liens |
+| `icones.svg` | Toutes les icônes du site, partagées par les pages |
 | `logo.svg`, `favicon.svg` | Logo |
 | `captures/` | Captures d'écran du navigateur (WebP) et image d'aperçu pour les réseaux sociaux |
 | `polices/` | Polices Inter et JetBrains Mono, hébergées sur le site (licence SIL OFL) |
-| `netlify.toml` | En-têtes de sécurité (CSP, etc.) |
-| `robots.txt` | Autorise l'indexation |
+| `netlify.toml` | En-têtes de sécurité (CSP, etc.) et adresses courtes (`/download`) |
+| `robots.txt`, `sitemap.xml` | Indexation par les moteurs de recherche |
 
 ## Dépôts du projet
 

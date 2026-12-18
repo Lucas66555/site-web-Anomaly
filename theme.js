@@ -1,8 +1,24 @@
 // Thème (sombre, clair ou système) et couleur d'accent, comme dans Anomaly.
-// Chargé dans <head> pour appliquer le bon thème avant l'affichage de la page.
+// Chargé dans <head> pour appliquer le bon thème avant l'affichage de la page,
+// et pour rediriger les anciens liens de la page unique vers les nouvelles pages.
 // Le choix du visiteur reste dans son navigateur (stockage local), rien n'est envoyé.
 (function () {
   'use strict';
+
+  // Anciens liens de la page unique (…/#faq) : direction la nouvelle page, avant tout affichage.
+  var anciensLiens = {
+    '#fonctionnalites': '/fonctionnalites/',
+    '#nouveautes': '/nouveautes/',
+    '#installation': '/telecharger/',
+    '#verification': '/telecharger/#verification',
+    '#faq': '/faq/',
+    '#feuille-de-route': '/feuille-de-route/'
+  };
+  var chemin = window.location.pathname;
+  if ((chemin === '/' || chemin === '/index.html') && anciensLiens[window.location.hash]) {
+    window.location.replace(anciensLiens[window.location.hash]);
+    return;
+  }
 
   var racine = document.documentElement;
   racine.classList.add('js');

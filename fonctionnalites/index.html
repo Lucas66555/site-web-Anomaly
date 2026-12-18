@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="sombre">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fonctionnalités — Anomaly</title>
+<meta name="description" content="Statut de ton serveur RP en page d’accueil, base de données SCP, annuaire de serveurs Discord, barre latérale personnalisable, session restaurée : tout ce que fait Anomaly.">
+<meta name="theme-color" content="#0e0f13">
+<link rel="canonical" href="https://navigateuranomaly.netlify.app/fonctionnalites/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Anomaly">
+<meta property="og:url" content="https://navigateuranomaly.netlify.app/fonctionnalites/">
+<meta property="og:title" content="Fonctionnalités — Anomaly">
+<meta property="og:description" content="Statut de ton serveur RP en page d’accueil, base de données SCP, annuaire de serveurs Discord, barre latérale personnalisable, session restaurée : tout ce que fait Anomaly.">
+<meta property="og:image" content="https://navigateuranomaly.netlify.app/captures/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Page d’accueil du navigateur Anomaly">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preload" href="/polices/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/theme.js"></script>
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <div class="conteneur entete-interieur">
+      <a class="marque" href="/" aria-label="Anomaly, page d’accueil"><svg class="logo" aria-hidden="true"><use href="/icones.svg#logo"/></svg><span>Anomaly</span></a>
+      <nav class="nav" aria-label="Navigation principale">
+        <a class="lien-nav" href="/fonctionnalites/" aria-current="page"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-blocs"/></svg><span>Fonctionnalités</span></a>
+        <a class="lien-nav" href="/nouveautes/"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-nouvelle"/></svg><span>Nouveautés</span></a>
+        <a class="lien-nav" href="/feuille-de-route/"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-route"/></svg><span>Feuille de route</span></a>
+        <a class="lien-nav" href="/faq/"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-aide"/></svg><span>FAQ</span></a>
+      </nav>
+      <div class="actions-entete">
+        <button type="button" class="bouton-icone js-seulement" id="bouton-theme" aria-label="Changer de thème" title="Changer de thème">
+          <svg class="ic si-sombre" aria-hidden="true"><use href="/icones.svg#i-soleil"/></svg>
+          <svg class="ic si-clair" aria-hidden="true"><use href="/icones.svg#i-lune"/></svg>
+        </button>
+        <a class="bouton principal bouton-entete" href="/telecharger/"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-telechargement"/></svg><span class="label">Télécharger</span></a>
+        <button type="button" class="bouton-icone bouton-menu" id="bouton-menu" aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu">
+          <svg class="ic si-ferme" aria-hidden="true"><use href="/icones.svg#i-menu"/></svg>
+          <svg class="ic si-ouvert" aria-hidden="true"><use href="/icones.svg#i-fermer"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu-mobile" id="menu-mobile" hidden>
+    <nav class="conteneur menu-interieur" aria-label="Menu">
+      <ul class="liste-menu">
+        <li><a class="lien-menu" href="/">
+          <span class="pastille"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-accueil"/></svg></span>
+          <span class="lien-menu-texte"><span class="lien-menu-titre">Accueil</span><span class="lien-menu-desc">Présentation d’Anomaly</span></span>
+          <svg class="ic fleche" aria-hidden="true"><use href="/icones.svg#i-suivant"/></svg>
+        </a></li>
+        <li><a class="lien-menu" href="/fonctionnalites/" aria-current="page">
+          <span class="pastille"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-blocs"/></svg></span>
+          <span class="lien-menu-texte"><span class="lien-menu-titre">Fonctionnalités</span><span class="lien-menu-desc">Tout ce qu’Anomaly sait faire</span></span>
+          <svg class="ic fleche" aria-hidden="true"><use href="/icones.svg#i-suivant"/></svg>
+        </a></li>
+        <li><a class="lien-menu" href="/nouveautes/">
+          <span class="pastille"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-nouvelle"/></svg></span>
+          <span class="lien-menu-texte"><span class="lien-menu-titre">Nouveautés</span><span class="lien-menu-desc">La version 1.1 et l’historique</span></span>
+          <svg class="ic fleche" aria-hidden="true"><use href="/icones.svg#i-suivant"/></svg>
+        </a></li>
+        <li><a class="lien-menu" href="/telecharger/">
+          <span class="pastille"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-telechargement"/></svg></span>
+          <span class="lien-menu-texte"><span class="lien-menu-titre">Télécharger</span><span class="lien-menu-desc">Installer Anomaly sur Windows</span></span>
+          <svg class="ic fleche" aria-hidden="true"><use href="/icones.svg#i-suivant"/></svg>
+        </a></li>
+        <li><a class="lien-menu" href="/faq/">
+          <span class="pastille"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-aide"/></svg></span>
+          <span class="lien-menu-texte"><span class="lien-menu-titre">FAQ</span><span class="lien-menu-desc">Les questions fréquentes</span></span>
+          <svg class="ic fleche" aria-hidden="true"><use href="/icones.svg#i-suivant"/></svg>
+        </a></li>
+        <li><a class="lien-menu" href="/feuille-de-route/">
+          <span class="pastille"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-route"/></svg></span>
+          <span class="lien-menu-texte"><span class="lien-menu-titre">Feuille de route</span><span class="lien-menu-desc">Ce qui est prévu ensuite</span></span>
+          <svg class="ic fleche" aria-hidden="true"><use href="/icones.svg#i-suivant"/></svg>
+        </a></li>
+      </ul>
+      <div class="menu-pied">
+        <div class="menu-theme"><span>Thème</span>
+        <div class="segments petits" role="group" aria-label="Thème">
+          <button type="button" class="segment" data-theme-choix="sombre"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-lune"/></svg>Sombre</button>
+          <button type="button" class="segment" data-theme-choix="clair"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-soleil"/></svg>Clair</button>
+          <button type="button" class="segment" data-theme-choix="systeme"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-ecran"/></svg>Système</button>
+        </div>
+        </div>
+        <a class="bouton principal grand" href="/telecharger/"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-telechargement"/></svg><span>Télécharger Anomaly</span></a>
+      </div>
+    </nav>
+  </div>
+
+  <main id="contenu">
+    <section class="tete-page">
+      <div class="fond-decor" aria-hidden="true"></div>
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane"><ol><li><a href="/">Accueil</a></li><li aria-current="page">Fonctionnalités</li></ol></nav>
+        <div class="entete-section">
+          <span class="pastille-titre"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-blocs"/></svg></span>
+          <div>
+            <h1 class="titre-page">Fonctionnalités</h1>
+            <p class="sous-titre">Ce que fait Anomaly dans sa version actuelle (<span data-version>1.1.1</span>). Ce qui n’existe pas encore est sur la <a href="/feuille-de-route/">feuille de route</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="conteneur vedettes">
+        <article class="vedette">
+          <div class="vedette-texte">
+            <span class="pastille"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-serveur"/></svg></span>
+            <h2>Ton serveur RP en page d’accueil</h2>
+            <p>La page d’accueil affiche l’état de ton serveur à partir d’une adresse d’API que tu renseignes toi-même, avec des cartes de liens vers le règlement, le wiki, la carte ou les factions.</p>
+            <ul class="liste-coches">
+              <li><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-valider"/></svg><span>En ligne ou hors ligne, nombre de joueurs et jauge de remplissage</span></li>
+              <li><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-valider"/></svg><span>Latence du serveur</span></li>
+              <li><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-valider"/></svg><span>Compatible avec les API Anomaly, FiveM et Minecraft</span></li>
+            </ul>
+          </div>
+          <figure class="fenetre vedette-image">
+            <img class="capture-theme" src="/captures/accueil.webp" data-sombre="/captures/accueil.webp" data-clair="/captures/accueil-clair.webp" width="1800" height="1125" loading="lazy" decoding="async" alt="Page d’accueil d’Anomaly : horloge, barre de recherche, statut d’un serveur RP avec le nombre de joueurs, cartes d’informations et favoris.">
+          </figure>
+        </article>
+        <article class="vedette inverse">
+          <div class="vedette-texte">
+            <span class="pastille"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-scp"/></svg></span>
+            <h2>La base SCP, toujours sous la main</h2>
+            <p>Retrouve une fiche en quelques touches, garde tes préférées et reviens sur celles que tu as consultées.</p>
+            <ul class="liste-coches">
+              <li><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-valider"/></svg><span>Recherche par numéro ou par mot-clé</span></li>
+              <li><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-valider"/></svg><span>Filtre par classe (Safe, Euclid, Keter…)</span></li>
+              <li><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-valider"/></svg><span>Favoris et historique des fiches consultées</span></li>
+              <li><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-valider"/></svg><span>Quelques fiches d’exemple, à remplacer par tes propres données</span></li>
+            </ul>
+          </div>
+          <figure class="fenetre vedette-image">
+            <img class="capture-theme" src="/captures/base-scp.webp" data-sombre="/captures/base-scp.webp" data-clair="/captures/base-scp-clair.webp" width="1800" height="1125" loading="lazy" decoding="async" alt="Base de données SCP : liste des fiches à gauche, fiche SCP-682 ouverte à droite.">
+          </figure>
+        </article>
+        <article class="vedette">
+          <div class="vedette-texte">
+            <span class="pastille"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-discussion"/></svg></span>
+            <h2>Un annuaire de serveurs Discord</h2>
+            <p>Range tes serveurs RP au même endroit et retrouve-les en un instant. L’annuaire est vide au départ : il est à toi.</p>
+            <ul class="liste-coches">
+              <li><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-valider"/></svg><span>Pays, langue et catégorie pour chaque serveur</span></li>
+              <li><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-valider"/></svg><span>Recherche, filtres et favoris</span></li>
+              <li><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-valider"/></svg><span>Un bouton pour rejoindre le serveur</span></li>
+            </ul>
+          </div>
+          <figure class="fenetre vedette-image">
+            <img class="capture-theme" src="/captures/serveurs-rp.webp" data-sombre="/captures/serveurs-rp.webp" data-clair="/captures/serveurs-rp-clair.webp" width="1800" height="1125" loading="lazy" decoding="async" alt="Page Serveurs RP : cartes de serveurs Discord avec pays, langue, catégorie et bouton Rejoindre.">
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="conteneur">
+        <div class="entete-section">
+          <span class="pastille-titre"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-blocs"/></svg></span>
+          <div>
+            <h2>Et aussi</h2>
+            <p class="sous-titre">Le reste de ce qu’on attend d’un navigateur, et quelques bonus.</p>
+          </div>
+        </div>
+        <div class="grille-cartes trois">
+          <article class="carte-info reveal">
+            <span class="pastille"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-barre"/></svg></span>
+            <h3>Barre latérale personnalisable</h3>
+            <p>Ajoute, modifie, supprime et réordonne tes raccourcis (Discord, wiki, forum, YouTube…), et réduis la barre quand tu veux plus de place.</p>
+          </article>
+          <article class="carte-info reveal">
+            <span class="pastille"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-recharger"/></svg></span>
+            <h3>Session restaurée</h3>
+            <p>Tes onglets sont sauvegardés automatiquement et rouverts au prochain lancement, y compris les onglets épinglés et l’onglet actif.</p>
+          </article>
+          <article class="carte-info reveal">
+            <span class="pastille"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-souris"/></svg></span>
+            <h3>Menu clic droit complet</h3>
+            <p>Retour, actualiser, enregistrer la page, imprimer, code source, outils de développement, et des actions dédiées pour les liens, images et textes sélectionnés.</p>
+          </article>
+          <article class="carte-info reveal">
+            <span class="pastille"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-telechargement"/></svg></span>
+            <h3>Téléchargements, favoris, historique</h3>
+            <p>Un gestionnaire de téléchargements avec progression et vitesse, des favoris et un historique conservés en local sur ton ordinateur.</p>
+          </article>
+          <article class="carte-info reveal">
+            <span class="pastille"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-goutte"/></svg></span>
+            <h3>Thèmes et couleur d’accent</h3>
+            <p>Sombre, clair ou selon Windows, et huit couleurs d’accent appliquées partout dans l’interface.</p>
+          </article>
+          <article class="carte-info reveal">
+            <span class="pastille"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-blocs"/></svg></span>
+            <h3>Extensions Chromium</h3>
+            <p>Charge une extension non empaquetée ou un fichier .crx. La compatibilité n’est pas garantie : beaucoup d’extensions du Chrome Web Store utilisent des fonctions que le navigateur n’implémente pas.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="suite">
+      <div class="conteneur">
+        <div class="carte suite-carte">
+          <div class="suite-texte">
+            <p class="surtitre">Et ensuite ?</p>
+            <h2>Découvre ce qui a changé avec la 1.1</h2>
+            <p>Nouvelle interface, thèmes, barre d’adresse plus intelligente, autorisations des sites…</p>
+          </div>
+          <div class="suite-actions"><a class="bouton principal grand" href="/nouveautes/"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-nouvelle"/></svg><span>Voir les nouveautés</span></a><a class="bouton  grand" href="/telecharger/"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-telechargement"/></svg><span>Télécharger</span></a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur pied-grille">
+      <div class="pied-marque">
+        <a class="marque" href="/"><svg class="logo" aria-hidden="true"><use href="/icones.svg#logo"/></svg><span>Anomaly</span></a>
+        <p>Le navigateur Windows des communautés RP et SCP. Projet indépendant, non affilié à la SCP Foundation.</p>
+      </div>
+      <nav class="pied-colonne" aria-labelledby="pied-decouvrir">
+        <p class="pied-titre" id="pied-decouvrir">Découvrir</p>
+        <ul><li><a href="/">Accueil</a></li><li><a href="/fonctionnalites/">Fonctionnalités</a></li><li><a href="/nouveautes/">Nouveautés</a></li><li><a href="/feuille-de-route/">Feuille de route</a></li></ul>
+      </nav>
+      <nav class="pied-colonne" aria-labelledby="pied-aide">
+        <p class="pied-titre" id="pied-aide">Aide</p>
+        <ul><li><a href="/telecharger/">Télécharger</a></li><li><a href="/telecharger/#verification">Vérifier son fichier</a></li><li><a href="/faq/">FAQ</a></li></ul>
+      </nav>
+      <nav class="pied-colonne" aria-labelledby="pied-projet">
+        <p class="pied-titre" id="pied-projet">Projet</p>
+        <ul><li><a href="https://github.com/Lucas66555/anomaly-releases/releases" rel="noopener">Versions sur GitHub<svg class="ic mini" aria-hidden="true"><use href="/icones.svg#i-externe"/></svg></a></li><li><a href="/mentions.html">Mentions légales et licences</a></li></ul>
+      </nav>
+    </div>
+    <div class="conteneur pied-bas">
+      <p>© <span id="annee">2026</span> Anomaly</p>
+      <p>Dernière version : <span class="mono" data-version>1.1.1</span></p>
+    </div>
+  </footer>
+
+  <div class="notification" id="notification" role="status" aria-live="polite"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-valider"/></svg><span></span></div>
+
+  <script src="/config.js"></script>
+  <script src="/script.js"></script>
+</body>
+</html>

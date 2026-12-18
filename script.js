@@ -17,7 +17,7 @@
     } else {
       bouton.classList.add('indisponible');
       bouton.setAttribute('aria-disabled', 'true');
-      bouton.setAttribute('href', '#installation');
+      bouton.setAttribute('href', '/telecharger/');
       if (label) label.textContent = 'Bientôt disponible';
     }
   });
@@ -28,9 +28,8 @@
   });
   function afficherInfo(cle, valeur) {
     if (!valeur) return;
-    var wrap = document.querySelector('[data-' + cle + '-wrap]');
-    var cible = document.querySelector('[data-' + cle + ']');
-    if (wrap && cible) { cible.textContent = valeur; wrap.hidden = false; }
+    document.querySelectorAll('[data-' + cle + ']').forEach(function (el) { el.textContent = valeur; });
+    document.querySelectorAll('[data-' + cle + '-wrap]').forEach(function (el) { el.hidden = false; });
   }
   afficherInfo('size', cfg.taille);
   afficherInfo('date', cfg.dateSortie);
@@ -103,8 +102,8 @@
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0 || !grande) return;
       e.preventDefault();
       var nom = lien.getAttribute('data-capture');
-      grande.setAttribute('data-sombre', 'captures/' + nom + '.webp');
-      grande.setAttribute('data-clair', 'captures/' + nom + '-clair.webp');
+      grande.setAttribute('data-sombre', '/captures/' + nom + '.webp');
+      grande.setAttribute('data-clair', '/captures/' + nom + '-clair.webp');
       grande.alt = lien.getAttribute('data-alt') || '';
       choixGalerie.forEach(function (autre) {
         var actif = autre === lien;
@@ -155,21 +154,46 @@
   majCaptures();
   majReglages();
 
-  // --- Lien actif de l'en-tête selon la section visible ---
-  var liensNav = document.querySelectorAll('.lien-nav');
-  if (liensNav.length && 'IntersectionObserver' in window) {
-    var parId = {};
-    liensNav.forEach(function (l) { parId[l.getAttribute('href').slice(1)] = l; });
-    var suivi = new IntersectionObserver(function (entrees) {
-      entrees.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        liensNav.forEach(function (l) { l.classList.remove('actif'); });
-        var lien = parId[e.target.id];
-        if (lien) lien.classList.add('actif');
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    document.querySelectorAll('main > section[id]').forEach(function (s) { suivi.observe(s); });
+  // --- Menu des petits écrans (bouton ☰) ---
+  var boutonMenu = document.getElementById('bouton-menu');
+  var menu = document.getElementById('menu-mobile');
+  if (boutonMenu && menu) {
+    var menuOuvert = false;
+    var derriere = document.querySelectorAll('main, footer');
+    var basculerMenu = function (ouvrir, rendreFocus) {
+      menuOuvert = ouvrir;
+      menu.hidden = !ouvrir;
+      boutonMenu.setAttribute('aria-expanded', ouvrir ? 'true' : 'false');
+      boutonMenu.setAttribute('aria-label', ouvrir ? 'Fermer le menu' : 'Ouvrir le menu');
+      document.documentElement.classList.toggle('menu-ouvert', ouvrir);
+      // Le contenu caché derrière le menu ne doit pas recevoir le focus clavier.
+      derriere.forEach(function (el) { el.inert = ouvrir; });
+      if (!ouvrir && rendreFocus) boutonMenu.focus();
+    };
+    boutonMenu.addEventListener('click', function () { basculerMenu(!menuOuvert, false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && menuOuvert) basculerMenu(false, true);
+    });
+    menu.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('a')) basculerMenu(false, false);
+    });
+    var ecranLarge = window.matchMedia('(min-width: 960px)');
+    var suivreLargeur = function () { if (ecranLarge.matches && menuOuvert) basculerMenu(false, false); };
+    if (ecranLarge.addEventListener) ecranLarge.addEventListener('change', suivreLargeur);
+    else if (ecranLarge.addListener) ecranLarge.addListener(suivreLargeur);
+    // Retour arrière : la page revient du cache avec le menu fermé.
+    window.addEventListener('pageshow', function () { if (menuOuvert) basculerMenu(false, false); });
   }
+
+  // --- FAQ : un lien vers …/faq/#telephone ouvre directement la réponse ---
+  function ouvrirDepuisAncre() {
+    var id = window.location.hash.slice(1);
+    if (!id) return;
+    var cible = document.getElementById(decodeURIComponent(id));
+    if (cible && cible.tagName === 'DETAILS') cible.open = true;
+  }
+  ouvrirDepuisAncre();
+  window.addEventListener('hashchange', ouvrirDepuisAncre);
 
   // --- Avertissement si le visiteur n'est pas sous Windows ---
   var note = document.getElementById('note-os');
