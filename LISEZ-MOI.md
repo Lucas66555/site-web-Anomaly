@@ -31,7 +31,7 @@ Modifie dans `config.js` : `version`, `downloadUrl`, `sha256`, éventuellement `
 
 Facultatif : ajoute la nouvelle version en haut de l'« Historique des versions », dans `nouveautes/index.html`, et passe le badge « Actuelle » sur elle.
 
-La page Nouveautés et la légende de la capture de l'accueil s'adaptent toutes seules : tant que `version` est inférieure à `1.1.0`, elles indiquent « en préparation » ; dès que `version` vaut `1.1.0` ou plus, elles indiquent « disponible ».
+Les pages Nouveautés et Fonctionnalités s'adaptent toutes seules à la version : tant que `version` est inférieure à `1.2.0`, la 1.2 y est indiquée « en préparation » ; dès que `version` vaut `1.2.0` ou plus, elle est indiquée « disponible » et la carte 1.2.0 de l'historique apparaît, avec la date de `dateSortie`. Les éléments concernés portent les attributs `data-avant-1-2` et `data-apres-1-2` (et `data-avant-1-1` / `data-apres-1-1` pour la 1.1).
 
 ## Avertissement Windows SmartScreen
 
@@ -57,7 +57,7 @@ Chaque sujet a sa page, dans son propre dossier (l'adresse se termine par `/`) :
 |---|---|---|
 | `/` | `index.html` | Accueil : présentation, bouton de téléchargement, liens vers les autres pages |
 | `/fonctionnalites/` | `fonctionnalites/index.html` | Ce que fait Anomaly, avec captures |
-| `/nouveautes/` | `nouveautes/index.html` | La version 1.1, galerie, essai des thèmes, historique des versions |
+| `/nouveautes/` | `nouveautes/index.html` | La version 1.2, rappel de la 1.1 avec la galerie, essai des thèmes, historique des versions |
 | `/telecharger/` | `telecharger/index.html` | Téléchargement, installation en trois étapes, vérification du fichier |
 | `/faq/` | `faq/index.html` | Questions fréquentes (chaque question a son ancre, par exemple `/faq/#telephone`) |
 | `/feuille-de-route/` | `feuille-de-route/index.html` | Ce qui est prévu et ce qui est déjà livré |

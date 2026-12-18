@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anomaly — le navigateur des communautés RP et SCP</title>
-<meta name="description" content="Anomaly est un navigateur Windows gratuit basé sur Chromium, pensé pour les communautés RP : statut de ton serveur, base SCP, annuaire de serveurs Discord, barre latérale personnalisable.">
+<meta name="description" content="Anomaly est un navigateur Windows gratuit basé sur Chromium, pensé pour les communautés RP : statut de ton serveur, base SCP, annuaire de serveurs Discord, extensions Chrome et bloqueur de publicités.">
 <meta name="theme-color" content="#0e0f13">
 <link rel="canonical" href="https://navigateuranomaly.netlify.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Anomaly">
 <meta property="og:url" content="https://navigateuranomaly.netlify.app/">
 <meta property="og:title" content="Anomaly — le navigateur des communautés RP et SCP">
-<meta property="og:description" content="Anomaly est un navigateur Windows gratuit basé sur Chromium, pensé pour les communautés RP : statut de ton serveur, base SCP, annuaire de serveurs Discord, barre latérale personnalisable.">
+<meta property="og:description" content="Anomaly est un navigateur Windows gratuit basé sur Chromium, pensé pour les communautés RP : statut de ton serveur, base SCP, annuaire de serveurs Discord, extensions Chrome et bloqueur de publicités.">
 <meta property="og:image" content="https://navigateuranomaly.netlify.app/captures/apercu-partage.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -64,7 +64,7 @@
         </a></li>
         <li><a class="lien-menu" href="/nouveautes/">
           <span class="pastille"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-nouvelle"/></svg></span>
-          <span class="lien-menu-texte"><span class="lien-menu-titre">Nouveautés</span><span class="lien-menu-desc">La version 1.1 et l’historique</span></span>
+          <span class="lien-menu-texte"><span class="lien-menu-titre">Nouveautés</span><span class="lien-menu-desc">La version 1.2 et l’historique</span></span>
           <svg class="ic fleche" aria-hidden="true"><use href="/icones.svg#i-suivant"/></svg>
         </a></li>
         <li><a class="lien-menu" href="/telecharger/">
@@ -107,6 +107,7 @@
           <li class="puce"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-globe"/></svg>Moteur Chromium</li>
           <li class="puce"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-cadenas"/></svg>Sans compte, données sur ton PC</li>
           <li class="puce"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-eclair"/></svg>Gratuit, sans publicité ajoutée</li>
+          <li class="puce" data-apres-1-2><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-bouclier"/></svg>Bloqueur de pubs et extensions Chrome</li>
           <li class="puce"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-scp"/></svg>Pensé pour le RP et le SCP</li>
         </ul>
         <div class="carte statut">
@@ -126,15 +127,15 @@
             <svg class="ic" aria-hidden="true"><use href="/icones.svg#i-telechargement"/></svg><span class="label">Télécharger</span>
           </a>
         </div>
-        <p class="note-os" id="note-os" hidden><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-info"/></svg><span>Anomaly est un logiciel pour ordinateur Windows : il ne s’installe pas sur ce système. Tu peux revenir sur cette page depuis ton PC.</span></p>
+        <p class="note-os" id="note-os" hidden><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-info"/></svg><span>Anomaly est un logiciel pour ordinateur Windows : il ne s’installe pas sur ce système. Tu peux revenir sur cette page depuis ton PC.</span></p>
         <noscript><p class="note-os">Active JavaScript pour afficher le lien de téléchargement.</p></noscript>
-        <p class="aide lien-aide">Première installation ? <a href="/telecharger/">Suis le guide en trois étapes</a>.</p>
+        <p class="aide lien-aide">Première installation ? <a href="/telecharger/">Suis le guide en trois étapes</a>.</p>
       </div>
 
       <div class="conteneur large">
         <figure class="vitrine">
           <div class="fenetre">
-            <img class="capture-theme" src="/captures/accueil.webp" data-sombre="/captures/accueil.webp" data-clair="/captures/accueil-clair.webp" width="1800" height="1125" fetchpriority="high" alt="Page d’accueil d’Anomaly : horloge, barre de recherche, statut d’un serveur RP avec le nombre de joueurs, cartes d’informations et favoris.">
+            <img class="capture-theme" src="/captures/accueil.webp" data-sombre="/captures/accueil.webp" data-clair="/captures/accueil-clair.webp" width="1800" height="1125" fetchpriority="high" alt="Page d’accueil d’Anomaly : horloge, barre de recherche, statut d’un serveur RP avec le nombre de joueurs, cartes d’informations et favoris.">
           </div>
           <figcaption>
             <span data-avant-1-1 hidden>Capture de la version 1.1, en préparation, avec des données d’exemple. La version téléchargeable aujourd’hui est la <span data-version>1.1.1</span>.</span>
@@ -158,7 +159,7 @@
             <span class="carte-lien-image"><img class="capture-theme" src="/captures/base-scp-mini.webp" data-sombre="/captures/base-scp-mini.webp" data-clair="/captures/base-scp-clair-mini.webp" width="480" height="300" loading="lazy" decoding="async" alt=""></span>
             <span class="carte-lien-corps">
               <span class="pastille"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-blocs"/></svg></span>
-              <span class="carte-lien-texte"><span class="carte-lien-titre">Fonctionnalités</span><span class="carte-lien-desc">Serveur RP, base SCP, annuaire Discord, barre latérale… tout ce qu’Anomaly sait faire.</span></span>
+              <span class="carte-lien-texte"><span class="carte-lien-titre">Fonctionnalités</span><span class="carte-lien-desc">Serveur RP, base SCP, annuaire Discord, extensions Chrome, bloqueur de pubs… tout ce qu’Anomaly sait faire.</span></span>
               <svg class="ic fleche" aria-hidden="true"><use href="/icones.svg#i-suivant"/></svg>
             </span>
           </a>
@@ -166,7 +167,7 @@
             <span class="carte-lien-image"><img class="capture-theme" src="/captures/parametres-mini.webp" data-sombre="/captures/parametres-mini.webp" data-clair="/captures/parametres-clair-mini.webp" width="480" height="300" loading="lazy" decoding="async" alt=""></span>
             <span class="carte-lien-corps">
               <span class="pastille"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-nouvelle"/></svg></span>
-              <span class="carte-lien-texte"><span class="carte-lien-titre">Nouveautés</span><span class="carte-lien-desc">La nouvelle interface de la version 1.1, en captures, et l’historique des versions.</span></span>
+              <span class="carte-lien-texte"><span class="carte-lien-titre">Nouveautés</span><span class="carte-lien-desc">Ce qu’apporte la version 1.2 : extensions Chrome, bloqueur, actualités, mini-jeu, navigation privée et anglais.</span></span>
               <svg class="ic fleche" aria-hidden="true"><use href="/icones.svg#i-suivant"/></svg>
             </span>
           </a>
@@ -180,7 +181,7 @@
           <a class="carte-lien reveal" href="/faq/">
             <span class="carte-lien-corps">
               <span class="pastille"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-aide"/></svg></span>
-              <span class="carte-lien-texte"><span class="carte-lien-titre">FAQ</span><span class="carte-lien-desc">Données, extensions, Netflix, mises à jour, désinstallation : les réponses.</span></span>
+              <span class="carte-lien-texte"><span class="carte-lien-titre">FAQ</span><span class="carte-lien-desc">Données, extensions, bloqueur, navigation privée, Netflix, mises à jour : les réponses.</span></span>
               <svg class="ic fleche" aria-hidden="true"><use href="/icones.svg#i-suivant"/></svg>
             </span>
           </a>
@@ -199,7 +200,7 @@
       <div class="fond-decor bas" aria-hidden="true"></div>
       <div class="conteneur appel-interieur">
         <svg class="logo grand" aria-hidden="true"><use href="/icones.svg#logo"/></svg>
-        <h2>Prêt à essayer Anomaly ?</h2>
+        <h2>Prêt à essayer Anomaly ?</h2>
         <p>Gratuit, pour Windows 10 et 11.</p>
         <a class="bouton principal grand" href="/telecharger/" data-download><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-telechargement"/></svg><span class="label">Télécharger Anomaly</span></a>
       </div>
@@ -227,7 +228,7 @@
     </div>
     <div class="conteneur pied-bas">
       <p>© <span id="annee">2026</span> Anomaly</p>
-      <p>Dernière version : <span class="mono" data-version>1.1.1</span></p>
+      <p>Dernière version : <span class="mono" data-version>1.1.1</span></p>
     </div>
   </footer>
 
