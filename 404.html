@@ -12,21 +12,20 @@
 <script src="/theme.js"></script>
 </head>
 <body>
-  <svg class="sprite" aria-hidden="true" focusable="false">
-    <symbol id="logo" viewBox="0 0 256 256"><polygon points="128,10 239,73 239,183 128,246 17,183 17,73" stroke-width="14"/><circle cx="128" cy="128" r="52" fill="none" stroke-width="14"/><circle cx="128" cy="128" r="15" fill="currentColor" stroke="none"/><path d="M128 56v28M128 172v28M56 128h28M172 128h28" stroke-width="12" stroke-linecap="round"/></symbol>
-    <symbol id="i-accueil" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></symbol>
-    <symbol id="i-precedent" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></symbol>
-  </svg>
-
   <main class="page-erreur">
     <div class="fond-decor" aria-hidden="true"></div>
     <div class="erreur">
-      <div class="illustration"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg></div>
+      <div class="illustration"><svg class="logo" aria-hidden="true"><use href="/icones.svg#logo"/></svg></div>
       <h1>Anomalie détectée : cette page n’existe pas</h1>
       <p>L’adresse demandée est introuvable sur ce site. Elle a peut-être été déplacée ou mal saisie.</p>
       <div class="boutons">
-        <a class="bouton principal" href="/"><svg class="ic" aria-hidden="true"><use href="#i-accueil"/></svg>Retour à l’accueil</a>
+        <a class="bouton principal" href="/"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-accueil"/></svg>Retour à l’accueil</a>
       </div>
+      <ul class="liens-utiles" aria-label="Pages utiles">
+        <li><a class="puce" href="/fonctionnalites/"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-blocs"/></svg>Fonctionnalités</a></li>
+        <li><a class="puce" href="/telecharger/"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-telechargement"/></svg>Télécharger</a></li>
+        <li><a class="puce" href="/faq/"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-aide"/></svg>FAQ</a></li>
+      </ul>
       <p class="code-erreur mono">ERREUR 404 · PAGE INTROUVABLE</p>
     </div>
   </main>

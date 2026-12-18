@@ -16,3 +16,19 @@
   for = "/config.js"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
+
+# Adresses courtes ou devinées : elles mènent à la bonne page.
+[[redirects]]
+  from = "/download"
+  to = "/telecharger/"
+  status = 301
+
+[[redirects]]
+  from = "/telechargement"
+  to = "/telecharger/"
+  status = 301
+
+[[redirects]]
+  from = "/installation"
+  to = "/telecharger/"
+  status = 301

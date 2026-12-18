@@ -8,407 +8,232 @@
 <meta name="theme-color" content="#0e0f13">
 <link rel="canonical" href="https://navigateuranomaly.netlify.app/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Anomaly">
 <meta property="og:url" content="https://navigateuranomaly.netlify.app/">
 <meta property="og:title" content="Anomaly — le navigateur des communautés RP et SCP">
-<meta property="og:description" content="Un navigateur Windows gratuit basé sur Chromium, avec statut de serveur RP, base SCP et annuaire de serveurs Discord.">
+<meta property="og:description" content="Anomaly est un navigateur Windows gratuit basé sur Chromium, pensé pour les communautés RP : statut de ton serveur, base SCP, annuaire de serveurs Discord, barre latérale personnalisable.">
 <meta property="og:image" content="https://navigateuranomaly.netlify.app/captures/apercu-partage.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Page d'accueil du navigateur Anomaly">
+<meta property="og:image:alt" content="Page d’accueil du navigateur Anomaly">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="preload" href="polices/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script src="theme.js"></script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preload" href="/polices/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/theme.js"></script>
 </head>
 <body>
-  <svg class="sprite" aria-hidden="true" focusable="false">
-    <symbol id="logo" viewBox="0 0 256 256"><polygon points="128,10 239,73 239,183 128,246 17,183 17,73" stroke-width="14"/><circle cx="128" cy="128" r="52" fill="none" stroke-width="14"/><circle cx="128" cy="128" r="15" fill="currentColor" stroke="none"/><path d="M128 56v28M128 172v28M56 128h28M172 128h28" stroke-width="12" stroke-linecap="round"/></symbol>
-    <symbol id="i-accueil" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></symbol>
-    <symbol id="i-scp" viewBox="0 0 24 24"><path d="M12 2.8 20 6v6c0 4.9-3.4 8.2-8 9.4-4.6-1.2-8-4.5-8-9.4V6z"/><circle cx="12" cy="11.5" r="3.2"/><path d="M12 5.8v2.5M12 14.7v2.5M6.3 11.5h2.5M15.2 11.5h2.5"/></symbol>
-    <symbol id="i-telechargement" viewBox="0 0 24 24"><path d="M12 3.5v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20.5h16"/></symbol>
-    <symbol id="i-historique" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3.5 3.5V8H8"/><path d="M12 7.5V12l3 2"/></symbol>
-    <symbol id="i-discussion" viewBox="0 0 24 24"><path d="M20.5 12.5a7.5 7.5 0 0 1-11 6.6L4 20.5l1.4-4.9A7.5 7.5 0 1 1 20.5 12.5z"/><path d="M9 12h.01M13 12h.01M17 12h.01"/></symbol>
-    <symbol id="i-reglages" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
-    <symbol id="i-barre" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/></symbol>
-    <symbol id="i-serveur" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="7" rx="1.8"/><rect x="3.5" y="13" width="17" height="7" rx="1.8"/><path d="M7.5 7.5h.01M7.5 16.5h.01M11 7.5h6M11 16.5h6"/></symbol>
-    <symbol id="i-blocs" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M17 13.5v7M13.5 17h7"/></symbol>
-    <symbol id="i-recharger" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></symbol>
-    <symbol id="i-cadenas" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
-    <symbol id="i-bouclier" viewBox="0 0 24 24"><path d="M12 2.8 20 6v6c0 4.9-3.4 8.2-8 9.4-4.6-1.2-8-4.5-8-9.4V6z"/></symbol>
-    <symbol id="i-recherche" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
-    <symbol id="i-alerte" viewBox="0 0 24 24"><path d="M12 3.5 21.5 20h-19z"/><path d="M12 10v4.5M12 17.5h.01"/></symbol>
-    <symbol id="i-onglet" viewBox="0 0 24 24"><path d="M3 20V7.5A1.5 1.5 0 0 1 4.5 6H10l2 2.5h7.5A1.5 1.5 0 0 1 21 10v10"/><path d="M2 20h20"/></symbol>
-    <symbol id="i-ecran" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16.5v4"/></symbol>
-    <symbol id="i-goutte" viewBox="0 0 24 24"><path d="M12 3s6.5 6.8 6.5 11.3a6.5 6.5 0 0 1-13 0C5.5 9.8 12 3 12 3z"/></symbol>
-    <symbol id="i-eclair" viewBox="0 0 24 24"><path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/></symbol>
-    <symbol id="i-lune" viewBox="0 0 24 24"><path d="M20.5 13.5A8.5 8.5 0 1 1 10.5 3.5a6.6 6.6 0 0 0 10 10z"/></symbol>
-    <symbol id="i-soleil" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
-    <symbol id="i-copier" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 8.5V5a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5"/></symbol>
-    <symbol id="i-valider" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
-    <symbol id="i-signal" viewBox="0 0 24 24"><path d="M5 19v-3M10 19v-7M15 19v-11M20 19V4"/></symbol>
-    <symbol id="i-clavier" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.5 10h.01M10 10h.01M14 10h.01M17.5 10h.01M7.5 14h9"/></symbol>
-    <symbol id="i-souris" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 7v4"/></symbol>
-    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.5 3.8 5.5 3.8 9s-1.2 6.5-3.8 9c-2.6-2.5-3.8-5.5-3.8-9S9.4 5.5 12 3z"/></symbol>
-    <symbol id="i-aide" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></symbol>
-    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5h.01"/></symbol>
-    <symbol id="i-nouvelle" viewBox="0 0 24 24"><path d="M12 3.5 13.8 9l5.7.2-4.5 3.5 1.6 5.6-4.6-3.3-4.6 3.3L9 12.7 4.5 9.2l5.7-.2z"/></symbol>
-    <symbol id="i-fichier" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></symbol>
-  </svg>
-
   <a class="lien-evitement" href="#contenu">Aller au contenu</a>
 
   <header class="entete">
     <div class="conteneur entete-interieur">
-      <a class="marque" href="#haut" aria-label="Anomaly, retour en haut">
-        <svg class="logo" aria-hidden="true"><use href="#logo"/></svg>
-        <span>Anomaly</span>
-      </a>
+      <a class="marque" href="/" aria-label="Anomaly, page d’accueil"><svg class="logo" aria-hidden="true"><use href="/icones.svg#logo"/></svg><span>Anomaly</span></a>
       <nav class="nav" aria-label="Navigation principale">
-        <a class="lien-nav" href="#fonctionnalites"><svg class="ic" aria-hidden="true"><use href="#i-blocs"/></svg><span>Fonctionnalités</span></a>
-        <a class="lien-nav" href="#nouveautes"><svg class="ic" aria-hidden="true"><use href="#i-nouvelle"/></svg><span>Version 1.1</span></a>
-        <a class="lien-nav" href="#installation"><svg class="ic" aria-hidden="true"><use href="#i-telechargement"/></svg><span>Installation</span></a>
-        <a class="lien-nav" href="#faq"><svg class="ic" aria-hidden="true"><use href="#i-aide"/></svg><span>FAQ</span></a>
+        <a class="lien-nav" href="/fonctionnalites/"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-blocs"/></svg><span>Fonctionnalités</span></a>
+        <a class="lien-nav" href="/nouveautes/"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-nouvelle"/></svg><span>Nouveautés</span></a>
+        <a class="lien-nav" href="/feuille-de-route/"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-route"/></svg><span>Feuille de route</span></a>
+        <a class="lien-nav" href="/faq/"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-aide"/></svg><span>FAQ</span></a>
       </nav>
       <div class="actions-entete">
         <button type="button" class="bouton-icone js-seulement" id="bouton-theme" aria-label="Changer de thème" title="Changer de thème">
-          <svg class="ic si-sombre" aria-hidden="true"><use href="#i-soleil"/></svg>
-          <svg class="ic si-clair" aria-hidden="true"><use href="#i-lune"/></svg>
+          <svg class="ic si-sombre" aria-hidden="true"><use href="/icones.svg#i-soleil"/></svg>
+          <svg class="ic si-clair" aria-hidden="true"><use href="/icones.svg#i-lune"/></svg>
         </button>
-        <a class="bouton principal" href="#installation" data-download>
-          <svg class="ic" aria-hidden="true"><use href="#i-telechargement"/></svg><span class="label">Télécharger</span>
-        </a>
+        <a class="bouton principal bouton-entete" href="/telecharger/"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-telechargement"/></svg><span class="label">Télécharger</span></a>
+        <button type="button" class="bouton-icone bouton-menu" id="bouton-menu" aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu">
+          <svg class="ic si-ferme" aria-hidden="true"><use href="/icones.svg#i-menu"/></svg>
+          <svg class="ic si-ouvert" aria-hidden="true"><use href="/icones.svg#i-fermer"/></svg>
+        </button>
       </div>
     </div>
   </header>
 
+  <div class="menu-mobile" id="menu-mobile" hidden>
+    <nav class="conteneur menu-interieur" aria-label="Menu">
+      <ul class="liste-menu">
+        <li><a class="lien-menu" href="/" aria-current="page">
+          <span class="pastille"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-accueil"/></svg></span>
+          <span class="lien-menu-texte"><span class="lien-menu-titre">Accueil</span><span class="lien-menu-desc">Présentation d’Anomaly</span></span>
+          <svg class="ic fleche" aria-hidden="true"><use href="/icones.svg#i-suivant"/></svg>
+        </a></li>
+        <li><a class="lien-menu" href="/fonctionnalites/">
+          <span class="pastille"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-blocs"/></svg></span>
+          <span class="lien-menu-texte"><span class="lien-menu-titre">Fonctionnalités</span><span class="lien-menu-desc">Tout ce qu’Anomaly sait faire</span></span>
+          <svg class="ic fleche" aria-hidden="true"><use href="/icones.svg#i-suivant"/></svg>
+        </a></li>
+        <li><a class="lien-menu" href="/nouveautes/">
+          <span class="pastille"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-nouvelle"/></svg></span>
+          <span class="lien-menu-texte"><span class="lien-menu-titre">Nouveautés</span><span class="lien-menu-desc">La version 1.1 et l’historique</span></span>
+          <svg class="ic fleche" aria-hidden="true"><use href="/icones.svg#i-suivant"/></svg>
+        </a></li>
+        <li><a class="lien-menu" href="/telecharger/">
+          <span class="pastille"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-telechargement"/></svg></span>
+          <span class="lien-menu-texte"><span class="lien-menu-titre">Télécharger</span><span class="lien-menu-desc">Installer Anomaly sur Windows</span></span>
+          <svg class="ic fleche" aria-hidden="true"><use href="/icones.svg#i-suivant"/></svg>
+        </a></li>
+        <li><a class="lien-menu" href="/faq/">
+          <span class="pastille"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-aide"/></svg></span>
+          <span class="lien-menu-texte"><span class="lien-menu-titre">FAQ</span><span class="lien-menu-desc">Les questions fréquentes</span></span>
+          <svg class="ic fleche" aria-hidden="true"><use href="/icones.svg#i-suivant"/></svg>
+        </a></li>
+        <li><a class="lien-menu" href="/feuille-de-route/">
+          <span class="pastille"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-route"/></svg></span>
+          <span class="lien-menu-texte"><span class="lien-menu-titre">Feuille de route</span><span class="lien-menu-desc">Ce qui est prévu ensuite</span></span>
+          <svg class="ic fleche" aria-hidden="true"><use href="/icones.svg#i-suivant"/></svg>
+        </a></li>
+      </ul>
+      <div class="menu-pied">
+        <div class="menu-theme"><span>Thème</span>
+        <div class="segments petits" role="group" aria-label="Thème">
+          <button type="button" class="segment" data-theme-choix="sombre"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-lune"/></svg>Sombre</button>
+          <button type="button" class="segment" data-theme-choix="clair"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-soleil"/></svg>Clair</button>
+          <button type="button" class="segment" data-theme-choix="systeme"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-ecran"/></svg>Système</button>
+        </div>
+        </div>
+        <a class="bouton principal grand" href="/telecharger/"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-telechargement"/></svg><span>Télécharger Anomaly</span></a>
+      </div>
+    </nav>
+  </div>
+
   <main id="contenu">
-    <!-- ============ Accueil, comme la page d'accueil d'Anomaly ============ -->
-    <section class="hero" id="haut">
+    <section class="hero">
       <div class="fond-decor" aria-hidden="true"></div>
       <div class="conteneur hero-texte">
-        <p class="marque-hero"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg><span>Anomaly</span></p>
+        <p class="marque-hero"><svg class="logo" aria-hidden="true"><use href="/icones.svg#logo"/></svg><span>Anomaly</span></p>
         <h1>Le navigateur pensé pour les <span class="accent">communautés RP</span></h1>
         <p class="chapeau">Anomaly réunit ton serveur RP, la base SCP, tes serveurs Discord et tes liens favoris dans une interface sombre et rapide, construite sur le moteur de Chrome.</p>
         <ul class="puces" aria-label="En bref">
-          <li class="puce"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg>Moteur Chromium</li>
-          <li class="puce"><svg class="ic" aria-hidden="true"><use href="#i-cadenas"/></svg>Sans compte, données sur ton PC</li>
-          <li class="puce"><svg class="ic" aria-hidden="true"><use href="#i-eclair"/></svg>Gratuit, sans publicité ajoutée</li>
-          <li class="puce"><svg class="ic" aria-hidden="true"><use href="#i-scp"/></svg>Pensé pour le RP et le SCP</li>
+          <li class="puce"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-globe"/></svg>Moteur Chromium</li>
+          <li class="puce"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-cadenas"/></svg>Sans compte, données sur ton PC</li>
+          <li class="puce"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-eclair"/></svg>Gratuit, sans publicité ajoutée</li>
+          <li class="puce"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-scp"/></svg>Pensé pour le RP et le SCP</li>
         </ul>
-
         <div class="carte statut">
           <div class="identite">
-            <span class="pastille-statut"><svg class="ic" aria-hidden="true"><use href="#i-ecran"/></svg></span>
+            <span class="pastille-statut"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-ecran"/></svg></span>
             <div>
               <p class="nom">Anomaly pour Windows</p>
               <p class="etat"><span class="point-statut en-ligne"></span>Disponible · Windows 10 et 11</p>
             </div>
           </div>
           <div class="mesures">
-            <div class="mesure"><p class="libelle">Version</p><p class="valeur mono" data-version>—</p></div>
+            <div class="mesure"><p class="libelle">Version</p><p class="valeur mono" data-version>1.1.1</p></div>
             <div class="mesure" data-size-wrap hidden><p class="libelle">Taille</p><p class="valeur" data-size></p></div>
             <div class="mesure" data-date-wrap hidden><p class="libelle">Sortie</p><p class="valeur petite" data-date></p></div>
           </div>
-          <a class="bouton principal grand" href="#installation" data-download>
-            <svg class="ic" aria-hidden="true"><use href="#i-telechargement"/></svg><span class="label">Télécharger</span>
+          <a class="bouton principal grand" href="/telecharger/" data-download>
+            <svg class="ic" aria-hidden="true"><use href="/icones.svg#i-telechargement"/></svg><span class="label">Télécharger</span>
           </a>
         </div>
-        <p class="note-os" id="note-os" hidden><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>Anomaly n’est disponible que pour Windows pour l’instant : il n’existe pas encore d’installateur pour ton système.</p>
+        <p class="note-os" id="note-os" hidden><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-info"/></svg><span>Anomaly est un logiciel pour ordinateur Windows : il ne s’installe pas sur ce système. Tu peux revenir sur cette page depuis ton PC.</span></p>
         <noscript><p class="note-os">Active JavaScript pour afficher le lien de téléchargement.</p></noscript>
+        <p class="aide lien-aide">Première installation ? <a href="/telecharger/">Suis le guide en trois étapes</a>.</p>
       </div>
 
       <div class="conteneur large">
         <figure class="vitrine">
           <div class="fenetre">
-            <img class="capture-theme" src="captures/accueil.webp" data-sombre="captures/accueil.webp" data-clair="captures/accueil-clair.webp" width="1800" height="1125" alt="Page d’accueil d’Anomaly : horloge, barre de recherche, statut d’un serveur RP avec le nombre de joueurs, cartes d’informations et favoris.">
+            <img class="capture-theme" src="/captures/accueil.webp" data-sombre="/captures/accueil.webp" data-clair="/captures/accueil-clair.webp" width="1800" height="1125" fetchpriority="high" alt="Page d’accueil d’Anomaly : horloge, barre de recherche, statut d’un serveur RP avec le nombre de joueurs, cartes d’informations et favoris.">
           </div>
           <figcaption>
-            <span data-avant-1-1>Capture de la version 1.1, en préparation, avec des données d’exemple. La version téléchargeable aujourd’hui est la <span data-version>1.0.0</span>.</span>
-            <span data-apres-1-1 hidden>Capture d’Anomaly 1.1, avec des données d’exemple.</span>
+            <span data-avant-1-1 hidden>Capture de la version 1.1, en préparation, avec des données d’exemple. La version téléchargeable aujourd’hui est la <span data-version>1.1.1</span>.</span>
+            <span data-apres-1-1>Capture d’Anomaly 1.1, avec des données d’exemple.</span>
           </figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- ============ Fonctionnalités ============ -->
-    <section class="section" id="fonctionnalites">
+    <section class="section">
       <div class="conteneur">
         <div class="entete-section">
-          <span class="pastille-titre"><svg class="ic" aria-hidden="true"><use href="#i-blocs"/></svg></span>
+          <span class="pastille-titre"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-boussole"/></svg></span>
           <div>
-            <h2>Ce qu’Anomaly sait faire aujourd’hui</h2>
-            <p class="sous-titre">Uniquement des fonctions déjà présentes dans la version <span data-version>1.0.0</span>.</p>
+            <h2>Découvrir Anomaly</h2>
+            <p class="sous-titre">Chaque sujet a sa page. Choisis par où commencer.</p>
           </div>
         </div>
-        <div class="grille-cartes">
-          <article class="carte-info reveal">
-            <span class="pastille"><svg class="ic" aria-hidden="true"><use href="#i-serveur"/></svg></span>
-            <h3>Tableau de bord serveur RP</h3>
-            <p>La page d’accueil affiche l’état de ton serveur (en ligne, joueurs) à partir d’une adresse d’API que tu renseignes toi-même, plus des cartes de liens : règlement, wiki, carte, factions…</p>
-          </article>
-          <article class="carte-info reveal">
-            <span class="pastille"><svg class="ic" aria-hidden="true"><use href="#i-scp"/></svg></span>
-            <h3>Base de données SCP</h3>
-            <p>Recherche par numéro ou mot-clé, filtre par classe, favoris et historique des fiches consultées. Quelques entrées d’exemple sont fournies, à remplacer par tes propres données.</p>
-          </article>
-          <article class="carte-info reveal">
-            <span class="pastille"><svg class="ic" aria-hidden="true"><use href="#i-discussion"/></svg></span>
-            <h3>Annuaire de serveurs Discord</h3>
-            <p>Ajoute tes serveurs RP avec leur pays, leur langue et leur catégorie, puis retrouve-les par recherche, filtre ou favoris. L’annuaire est vide au départ : il est à toi.</p>
-          </article>
-          <article class="carte-info reveal">
-            <span class="pastille"><svg class="ic" aria-hidden="true"><use href="#i-barre"/></svg></span>
-            <h3>Barre latérale personnalisable</h3>
-            <p>Ajoute, modifie, supprime et réordonne tes raccourcis (Discord, wiki, forum, YouTube…), et réduis la barre quand tu veux plus de place.</p>
-          </article>
-          <article class="carte-info reveal">
-            <span class="pastille"><svg class="ic" aria-hidden="true"><use href="#i-recharger"/></svg></span>
-            <h3>Session restaurée</h3>
-            <p>Tes onglets sont sauvegardés automatiquement et rouverts au prochain lancement, y compris les onglets épinglés et l’onglet actif.</p>
-          </article>
-          <article class="carte-info reveal">
-            <span class="pastille"><svg class="ic" aria-hidden="true"><use href="#i-souris"/></svg></span>
-            <h3>Menu clic droit complet</h3>
-            <p>Retour, actualiser, enregistrer la page, imprimer, code source, outils de développement, et des actions dédiées pour les liens, images et textes sélectionnés.</p>
-          </article>
-          <article class="carte-info reveal">
-            <span class="pastille"><svg class="ic" aria-hidden="true"><use href="#i-telechargement"/></svg></span>
-            <h3>Téléchargements, favoris, historique</h3>
-            <p>Un gestionnaire de téléchargements avec progression et vitesse, des favoris et un historique conservés en local sur ton ordinateur.</p>
-          </article>
-          <article class="carte-info reveal">
-            <span class="pastille"><svg class="ic" aria-hidden="true"><use href="#i-blocs"/></svg></span>
-            <h3>Extensions Chromium</h3>
-            <p>Charge une extension non empaquetée ou un fichier .crx. La compatibilité n’est pas garantie : beaucoup d’extensions du Chrome Web Store utilisent des fonctions que le navigateur n’implémente pas.</p>
-          </article>
+        <div class="grille-liens">
+          <a class="carte-lien large reveal" href="/fonctionnalites/">
+            <span class="carte-lien-image"><img class="capture-theme" src="/captures/base-scp-mini.webp" data-sombre="/captures/base-scp-mini.webp" data-clair="/captures/base-scp-clair-mini.webp" width="480" height="300" loading="lazy" decoding="async" alt=""></span>
+            <span class="carte-lien-corps">
+              <span class="pastille"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-blocs"/></svg></span>
+              <span class="carte-lien-texte"><span class="carte-lien-titre">Fonctionnalités</span><span class="carte-lien-desc">Serveur RP, base SCP, annuaire Discord, barre latérale… tout ce qu’Anomaly sait faire.</span></span>
+              <svg class="ic fleche" aria-hidden="true"><use href="/icones.svg#i-suivant"/></svg>
+            </span>
+          </a>
+          <a class="carte-lien large reveal" href="/nouveautes/">
+            <span class="carte-lien-image"><img class="capture-theme" src="/captures/parametres-mini.webp" data-sombre="/captures/parametres-mini.webp" data-clair="/captures/parametres-clair-mini.webp" width="480" height="300" loading="lazy" decoding="async" alt=""></span>
+            <span class="carte-lien-corps">
+              <span class="pastille"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-nouvelle"/></svg></span>
+              <span class="carte-lien-texte"><span class="carte-lien-titre">Nouveautés</span><span class="carte-lien-desc">La nouvelle interface de la version 1.1, en captures, et l’historique des versions.</span></span>
+              <svg class="ic fleche" aria-hidden="true"><use href="/icones.svg#i-suivant"/></svg>
+            </span>
+          </a>
+          <a class="carte-lien reveal" href="/telecharger/">
+            <span class="carte-lien-corps">
+              <span class="pastille"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-telechargement"/></svg></span>
+              <span class="carte-lien-texte"><span class="carte-lien-titre">Télécharger</span><span class="carte-lien-desc">L’installateur Windows, le guide en trois étapes et la vérification du fichier.</span></span>
+              <svg class="ic fleche" aria-hidden="true"><use href="/icones.svg#i-suivant"/></svg>
+            </span>
+          </a>
+          <a class="carte-lien reveal" href="/faq/">
+            <span class="carte-lien-corps">
+              <span class="pastille"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-aide"/></svg></span>
+              <span class="carte-lien-texte"><span class="carte-lien-titre">FAQ</span><span class="carte-lien-desc">Données, extensions, Netflix, mises à jour, désinstallation : les réponses.</span></span>
+              <svg class="ic fleche" aria-hidden="true"><use href="/icones.svg#i-suivant"/></svg>
+            </span>
+          </a>
+          <a class="carte-lien reveal" href="/feuille-de-route/">
+            <span class="carte-lien-corps">
+              <span class="pastille"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-route"/></svg></span>
+              <span class="carte-lien-texte"><span class="carte-lien-titre">Feuille de route</span><span class="carte-lien-desc">Ce qui est prévu pour les prochaines versions, et ce qui est déjà livré.</span></span>
+              <svg class="ic fleche" aria-hidden="true"><use href="/icones.svg#i-suivant"/></svg>
+            </span>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- ============ Version 1.1 ============ -->
-    <section class="section section-alt" id="nouveautes">
-      <div class="conteneur">
-        <div class="entete-section">
-          <span class="pastille-titre"><svg class="ic" aria-hidden="true"><use href="#i-nouvelle"/></svg></span>
-          <div>
-            <h2>Anomaly 1.1
-              <span class="badge euclid" data-avant-1-1>En préparation</span>
-              <span class="badge safe" data-apres-1-1 hidden>Disponible</span>
-            </h2>
-            <p class="sous-titre" data-avant-1-1>Une nouvelle interface, plus claire et plus complète. Elle est prête dans le code source, mais son installateur n’est pas encore publié.</p>
-            <p class="sous-titre" data-apres-1-1 hidden>Une nouvelle interface, plus claire et plus complète.</p>
-          </div>
-        </div>
-
-        <div class="galerie">
-          <div class="segments" role="group" aria-label="Choisir une capture">
-            <a class="segment actif" href="captures/accueil.webp" data-capture="accueil" aria-current="true" data-alt="Page d’accueil d’Anomaly : horloge, barre de recherche, statut d’un serveur RP, cartes d’informations et favoris.">
-              <svg class="ic" aria-hidden="true"><use href="#i-accueil"/></svg><span>Accueil</span>
-            </a>
-            <a class="segment" href="captures/base-scp.webp" data-capture="base-scp" data-alt="Base de données SCP : liste des fiches à gauche, fiche SCP-682 ouverte à droite.">
-              <svg class="ic" aria-hidden="true"><use href="#i-scp"/></svg><span>Base SCP</span>
-            </a>
-            <a class="segment" href="captures/serveurs-rp.webp" data-capture="serveurs-rp" data-alt="Page Serveurs RP : cartes de serveurs Discord avec pays, langue, catégorie et bouton Rejoindre.">
-              <svg class="ic" aria-hidden="true"><use href="#i-discussion"/></svg><span>Serveurs RP</span>
-            </a>
-            <a class="segment" href="captures/parametres.webp" data-capture="parametres" data-alt="Paramètres, section Apparence : choix du thème, couleur d’accent et options de démarrage.">
-              <svg class="ic" aria-hidden="true"><use href="#i-reglages"/></svg><span>Paramètres</span>
-            </a>
-          </div>
-          <figure class="fenetre galerie-grande">
-            <img id="galerie-image" class="capture-theme" src="captures/accueil.webp" data-sombre="captures/accueil.webp" data-clair="captures/accueil-clair.webp" width="1800" height="1125" loading="lazy" alt="Page d’accueil d’Anomaly : horloge, barre de recherche, statut d’un serveur RP, cartes d’informations et favoris.">
-          </figure>
-          <p class="legende">Captures réelles, avec des données d’exemple. Elles suivent le thème choisi sur ce site.</p>
-        </div>
-
-        <div class="carte essai js-seulement">
-          <div class="essai-titre">
-            <h3>Personnalise, comme dans Anomaly</h3>
-            <p class="aide">Ces deux réglages existent dans les Paramètres d’Anomaly 1.1. Essaie-les : ils s’appliquent aussi à ce site.</p>
-          </div>
-          <div class="reglage">
-            <div class="texte"><p class="titre-reglage">Thème</p><p class="aide">« Système » suit le réglage de ton ordinateur.</p></div>
-            <div class="segments petits" role="group" aria-label="Thème">
-              <button type="button" class="segment" data-theme-choix="sombre"><svg class="ic" aria-hidden="true"><use href="#i-lune"/></svg>Sombre</button>
-              <button type="button" class="segment" data-theme-choix="clair"><svg class="ic" aria-hidden="true"><use href="#i-soleil"/></svg>Clair</button>
-              <button type="button" class="segment" data-theme-choix="systeme"><svg class="ic" aria-hidden="true"><use href="#i-ecran"/></svg>Système</button>
-            </div>
-          </div>
-          <div class="reglage">
-            <div class="texte"><p class="titre-reglage">Couleur d’accent</p><p class="aide">Boutons, onglet actif, liens.</p></div>
-            <div class="nuancier" role="group" aria-label="Couleur d’accent">
-              <button type="button" class="nuance n-rouge" data-accent="#e0263f" aria-label="Rouge Anomaly"></button>
-              <button type="button" class="nuance n-orange" data-accent="#f26b1d" aria-label="Orange"></button>
-              <button type="button" class="nuance n-ambre" data-accent="#e5a50a" aria-label="Ambre"></button>
-              <button type="button" class="nuance n-vert" data-accent="#2fbf71" aria-label="Vert"></button>
-              <button type="button" class="nuance n-turquoise" data-accent="#14b8c4" aria-label="Turquoise"></button>
-              <button type="button" class="nuance n-bleu" data-accent="#3b82f6" aria-label="Bleu"></button>
-              <button type="button" class="nuance n-violet" data-accent="#8b5cf6" aria-label="Violet"></button>
-              <button type="button" class="nuance n-rose" data-accent="#ec4899" aria-label="Rose"></button>
-            </div>
-          </div>
-        </div>
-
-        <div class="titre-section"><span>Les nouveautés</span></div>
-        <div class="grille-nouveautes">
-          <div class="nouveaute reveal"><span class="pastille"><svg class="ic" aria-hidden="true"><use href="#i-recherche"/></svg></span><div><h3>Barre d’adresse plus intelligente</h3><p>Complétion depuis tes favoris et ton historique, six moteurs de recherche, niveau de zoom visible.</p></div></div>
-          <div class="nouveaute reveal"><span class="pastille"><svg class="ic" aria-hidden="true"><use href="#i-onglet"/></svg></span><div><h3>Onglets plus pratiques</h3><p>Glisser pour réordonner, son coupé par onglet, rouvrir un onglet fermé, recherche dans la page.</p></div></div>
-          <div class="nouveaute reveal"><span class="pastille"><svg class="ic" aria-hidden="true"><use href="#i-bouclier"/></svg></span><div><h3>Autorisations des sites</h3><p>Caméra, micro, position, notifications : chaque site doit demander, et tu gères tes réponses.</p></div></div>
-          <div class="nouveaute reveal"><span class="pastille"><svg class="ic" aria-hidden="true"><use href="#i-historique"/></svg></span><div><h3>Pages Favoris et Historique</h3><p>Avec recherche, historique groupé par jour, et une page d’erreur claire quand un site ne répond pas.</p></div></div>
-          <div class="nouveaute reveal"><span class="pastille"><svg class="ic" aria-hidden="true"><use href="#i-signal"/></svg></span><div><h3>Statut de serveur plus complet</h3><p>Joueurs, jauge de remplissage et latence, pour les API Anomaly, FiveM et Minecraft.</p></div></div>
-          <div class="nouveaute reveal"><span class="pastille"><svg class="ic" aria-hidden="true"><use href="#i-clavier"/></svg></span><div><h3>Raccourcis clavier</h3><p>Les raccourcis habituels des navigateurs, comme <kbd>Ctrl</kbd> <kbd>Maj</kbd> <kbd>T</kbd> pour rouvrir un onglet fermé.</p></div></div>
-          <div class="nouveaute reveal"><span class="pastille"><svg class="ic" aria-hidden="true"><use href="#i-alerte"/></svg></span><div><h3>Prévenu des mises à jour</h3><p>Anomaly vérifie au démarrage si une nouvelle version est publiée, sans rien installer tout seul.</p></div></div>
-          <div class="nouveaute reveal"><span class="pastille"><svg class="ic" aria-hidden="true"><use href="#i-cadenas"/></svg></span><div><h3>Effacer tes données</h3><p>Historique, cookies, cache, téléchargements, autorisations : tu choisis ce que tu effaces.</p></div></div>
-          <div class="nouveaute reveal"><span class="pastille"><svg class="ic" aria-hidden="true"><use href="#i-goutte"/></svg></span><div><h3>Thèmes et couleur d’accent</h3><p>Sombre, clair ou système, et huit couleurs d’accent appliquées partout dans l’interface.</p></div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ Feuille de route, présentée comme une fiche SCP ============ -->
-    <section class="section" id="feuille-de-route">
-      <div class="conteneur etroit">
-        <div class="entete-section">
-          <span class="pastille-titre"><svg class="ic" aria-hidden="true"><use href="#i-fichier"/></svg></span>
-          <div>
-            <h2>Pas encore là</h2>
-            <p class="sous-titre">Ces fonctions sont prévues, mais ne sont pas disponibles, même dans la version 1.1.</p>
-          </div>
-        </div>
-        <div class="carte fiche">
-          <p class="bandeau"><svg class="ic" aria-hidden="true"><use href="#i-cadenas"/></svg>Feuille de route · accès public</p>
-          <ul class="liste-fiche">
-            <li><span class="numero">ANO-001</span><span class="intitule">Bloqueur de publicités et de traqueurs</span><span class="badge">Prévu</span></li>
-            <li><span class="numero">ANO-002</span><span class="intitule">Actualités gaming et RP par flux RSS</span><span class="badge">Prévu</span></li>
-            <li><span class="numero">ANO-003</span><span class="intitule">Mini-jeu SCP hors ligne</span><span class="badge">Prévu</span></li>
-            <li><span class="numero">ANO-004</span><span class="intitule">Navigation privée</span><span class="badge">Prévu</span></li>
-            <li><span class="numero">ANO-005</span><span class="intitule">Interface en plusieurs langues (français uniquement pour l’instant)</span><span class="badge">Prévu</span></li>
-            <li><span class="numero">ANO-006</span><span class="intitule">Installateurs pour macOS et Linux</span><span class="badge">Prévu</span></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ Installation ============ -->
-    <section class="section section-alt" id="installation">
-      <div class="conteneur">
-        <div class="entete-section">
-          <span class="pastille-titre"><svg class="ic" aria-hidden="true"><use href="#i-telechargement"/></svg></span>
-          <div>
-            <h2>Installer Anomaly</h2>
-            <p class="sous-titre">Trois étapes, pour Windows 10 et 11.</p>
-          </div>
-        </div>
-        <ol class="etapes">
-          <li class="etape">
-            <p class="numero-etape">Étape 01</p>
-            <h3>Télécharge l’installateur</h3>
-            <p>Le fichier s’appelle <code>Anomaly-Setup</code> et se termine par <code>.exe</code>.</p>
-            <a class="bouton principal" href="#installation" data-download><svg class="ic" aria-hidden="true"><use href="#i-telechargement"/></svg><span class="label">Télécharger Anomaly</span></a>
-          </li>
-          <li class="etape">
-            <p class="numero-etape">Étape 02</p>
-            <h3>Lance-le</h3>
-            <p>Double-clique sur le fichier et suis l’assistant : tu peux choisir le dossier d’installation et créer un raccourci sur le Bureau. L’installation se fait pour ton compte utilisateur.</p>
-          </li>
-          <li class="etape">
-            <p class="numero-etape">Étape 03</p>
-            <h3>Si Windows affiche un avertissement</h3>
-            <p>L’installateur n’est pas encore signé numériquement (un certificat de signature est payant), donc SmartScreen peut afficher « Windows a protégé votre ordinateur ». Si tu as téléchargé le fichier depuis cette page, clique sur <strong>Informations complémentaires</strong>, puis sur <strong>Exécuter quand même</strong>.</p>
-          </li>
-        </ol>
-
-        <div class="carte verification" id="verification" hidden>
-          <div class="reglage">
-            <div class="texte">
-              <p class="titre-reglage"><svg class="ic" aria-hidden="true"><use href="#i-valider"/></svg>Vérifier ton fichier (facultatif)</p>
-              <p class="aide">Compare l’empreinte SHA-256 de ton téléchargement avec celle-ci. Si elles diffèrent, ne lance pas le fichier.</p>
-            </div>
-          </div>
-          <div class="sha-ligne">
-            <code id="sha-valeur"></code>
-            <button type="button" class="bouton" id="sha-copier"><svg class="ic" aria-hidden="true"><use href="#i-copier"/></svg><span>Copier</span></button>
-          </div>
-          <p class="aide">Sous Windows, ouvre un terminal dans ton dossier de téléchargements et tape : <code>certutil -hashfile Anomaly-Setup-<span data-version>1.0.0</span>.exe SHA256</code></p>
-        </div>
-        <p class="aide toutes-versions">Toutes les versions publiées sont sur <a href="https://github.com/Lucas66555/anomaly-releases/releases" rel="noopener">GitHub</a>.</p>
-      </div>
-    </section>
-
-    <!-- ============ FAQ ============ -->
-    <section class="section" id="faq">
-      <div class="conteneur etroit">
-        <div class="entete-section">
-          <span class="pastille-titre"><svg class="ic" aria-hidden="true"><use href="#i-aide"/></svg></span>
-          <div>
-            <h2>Questions fréquentes</h2>
-            <p class="sous-titre">Le plus demandé, en bref.</p>
-          </div>
-        </div>
-        <div class="carte faq">
-          <details>
-            <summary>Anomaly est-il un produit officiel de la SCP Foundation ?</summary>
-            <p>Non. Anomaly est un projet indépendant, sans lien avec la SCP Foundation ni avec ses auteurs. Les fiches SCP d’exemple s’inspirent de contenus du SCP Wiki, publiés sous licence Creative Commons BY-SA 3.0 (voir les <a href="mentions.html">mentions</a>).</p>
-          </details>
-          <details>
-            <summary>Où sont stockées mes données ?</summary>
-            <p>Favoris, historique, réglages et session restent sur ton ordinateur. Anomaly n’a ni compte utilisateur ni synchronisation en ligne. Les sites que tu visites, eux, fonctionnent comme dans n’importe quel navigateur.</p>
-          </details>
-          <details>
-            <summary>Pourquoi Windows m’avertit-il au lancement de l’installateur ?</summary>
-            <p>Parce que le fichier n’est pas signé numériquement. Ce n’est pas une preuve qu’il est dangereux, mais c’est une raison de ne le télécharger que depuis cette page, et de comparer l’empreinte SHA-256 affichée plus haut.</p>
-          </details>
-          <details>
-            <summary>Comment savoir si une nouvelle version est sortie ?</summary>
-            <p>À partir de la version 1.1, Anomaly te prévient au démarrage quand une nouvelle version est publiée. Avec la version 1.0, reviens simplement sur cette page.</p>
-          </details>
-          <details>
-            <summary>Mes extensions Chrome fonctionneront-elles ?</summary>
-            <p>Peut-être. Anomaly charge les extensions Chromium non empaquetées, mais beaucoup d’extensions du Chrome Web Store utilisent des fonctions absentes de ce navigateur, surtout les plus récentes (Manifest V3). Il faut les essayer une par une.</p>
-          </details>
-          <details>
-            <summary>Netflix, Spotify ou Disney+ fonctionnent-ils ?</summary>
-            <p>Non. Ces sites exigent un module de lecture de contenu protégé (Widevine) que le moteur d’Anomaly n’inclut pas. Utilise un autre navigateur ou l’application officielle pour ces services.</p>
-          </details>
-          <details>
-            <summary>Existe-t-il une version Mac ou Linux ?</summary>
-            <p>Pas pour l’instant : seul l’installateur Windows est proposé.</p>
-          </details>
-          <details>
-            <summary>Comment le désinstaller ?</summary>
-            <p>Comme n’importe quel logiciel : Paramètres Windows → Applications → Anomaly → Désinstaller.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ Appel final ============ -->
     <section class="appel">
       <div class="fond-decor bas" aria-hidden="true"></div>
       <div class="conteneur appel-interieur">
-        <svg class="logo grand" aria-hidden="true"><use href="#logo"/></svg>
+        <svg class="logo grand" aria-hidden="true"><use href="/icones.svg#logo"/></svg>
         <h2>Prêt à essayer Anomaly ?</h2>
         <p>Gratuit, pour Windows 10 et 11.</p>
-        <a class="bouton principal grand" href="#installation" data-download><svg class="ic" aria-hidden="true"><use href="#i-telechargement"/></svg><span class="label">Télécharger Anomaly</span></a>
+        <a class="bouton principal grand" href="/telecharger/" data-download><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-telechargement"/></svg><span class="label">Télécharger Anomaly</span></a>
       </div>
     </section>
   </main>
 
   <footer class="pied">
-    <div class="conteneur pied-interieur">
-      <a class="marque" href="#haut"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg><span>Anomaly</span></a>
-      <p>© <span id="annee"></span> Anomaly — projet indépendant, non affilié à la SCP Foundation.</p>
-      <nav class="pied-liens" aria-label="Liens du pied de page">
-        <a href="https://github.com/Lucas66555/anomaly-releases/releases" rel="noopener">Versions</a>
-        <a href="mentions.html">Mentions légales et licences</a>
+    <div class="conteneur pied-grille">
+      <div class="pied-marque">
+        <a class="marque" href="/"><svg class="logo" aria-hidden="true"><use href="/icones.svg#logo"/></svg><span>Anomaly</span></a>
+        <p>Le navigateur Windows des communautés RP et SCP. Projet indépendant, non affilié à la SCP Foundation.</p>
+      </div>
+      <nav class="pied-colonne" aria-labelledby="pied-decouvrir">
+        <p class="pied-titre" id="pied-decouvrir">Découvrir</p>
+        <ul><li><a href="/">Accueil</a></li><li><a href="/fonctionnalites/">Fonctionnalités</a></li><li><a href="/nouveautes/">Nouveautés</a></li><li><a href="/feuille-de-route/">Feuille de route</a></li></ul>
       </nav>
+      <nav class="pied-colonne" aria-labelledby="pied-aide">
+        <p class="pied-titre" id="pied-aide">Aide</p>
+        <ul><li><a href="/telecharger/">Télécharger</a></li><li><a href="/telecharger/#verification">Vérifier son fichier</a></li><li><a href="/faq/">FAQ</a></li></ul>
+      </nav>
+      <nav class="pied-colonne" aria-labelledby="pied-projet">
+        <p class="pied-titre" id="pied-projet">Projet</p>
+        <ul><li><a href="https://github.com/Lucas66555/anomaly-releases/releases" rel="noopener">Versions sur GitHub<svg class="ic mini" aria-hidden="true"><use href="/icones.svg#i-externe"/></svg></a></li><li><a href="/mentions.html">Mentions légales et licences</a></li></ul>
+      </nav>
+    </div>
+    <div class="conteneur pied-bas">
+      <p>© <span id="annee">2026</span> Anomaly</p>
+      <p>Dernière version : <span class="mono" data-version>1.1.1</span></p>
     </div>
   </footer>
 
-  <div class="notification" id="notification" role="status" aria-live="polite"><svg class="ic" aria-hidden="true"><use href="#i-valider"/></svg><span></span></div>
+  <div class="notification" id="notification" role="status" aria-live="polite"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-valider"/></svg><span></span></div>
 
-  <script src="config.js"></script>
-  <script src="script.js"></script>
+  <script src="/config.js"></script>
+  <script src="/script.js"></script>
 </body>
 </html>
