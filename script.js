@@ -34,7 +34,7 @@
   afficherInfo('size', cfg.taille);
   afficherInfo('date', cfg.dateSortie);
 
-  // --- Version 1.1 : « en préparation » tant que config.js annonce une version plus ancienne ---
+  // --- Versions 1.1 et 1.2 : « en préparation » tant que config.js annonce une version plus ancienne ---
   function versionAuMoins(version, reference) {
     var a = String(version || '0').split('.').map(Number);
     var b = reference.split('.').map(Number);
@@ -47,6 +47,9 @@
   var sortie11 = versionAuMoins(cfg.version, '1.1.0');
   document.querySelectorAll('[data-avant-1-1]').forEach(function (el) { el.hidden = sortie11; });
   document.querySelectorAll('[data-apres-1-1]').forEach(function (el) { el.hidden = !sortie11; });
+  var sortie12 = versionAuMoins(cfg.version, '1.2.0');
+  document.querySelectorAll('[data-avant-1-2]').forEach(function (el) { el.hidden = sortie12; });
+  document.querySelectorAll('[data-apres-1-2]').forEach(function (el) { el.hidden = !sortie12; });
 
   // --- Notification, comme dans le navigateur ---
   var notification = document.getElementById('notification');

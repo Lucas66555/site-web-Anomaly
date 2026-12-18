@@ -3,20 +3,20 @@
 // ============================================================
 window.ANOMALY_CONFIG = {
   // Numéro de version affiché sur le site
-  version: "1.1.1",
+  version: "1.2.0",
 
   // Lien DIRECT vers l'installateur Windows (.exe).
   // Exemple GitHub Releases :
   //   https://github.com/TON-PSEUDO/anomaly/releases/download/v1.0.0/Anomaly-Setup-1.0.0.exe
   // Tant que ce champ est vide, le bouton affiche « Bientôt disponible ».
-  downloadUrl: "https://github.com/Lucas66555/anomaly-releases/releases/download/v1.1.1/Anomaly-Setup-1.1.1.exe",
+  downloadUrl: "https://github.com/Lucas66555/anomaly-releases/releases/download/v1.2.0/Anomaly-Setup-1.2.0.exe",
 
   // Empreinte SHA-256 du fichier (facultatif mais recommandé : elle permet aux
   // visiteurs de vérifier que le fichier n'a pas été modifié).
   // Calcul sous Windows :  certutil -hashfile "Anomaly-Setup-1.0.0.exe" SHA256
-  sha256: "654e1657307e4fcb15f0ced414d17da8044c83eb44e4e87814bca0a55be769d8",
+  sha256: "b14db13b7fcd863be48c1f9de9c0afe1db42a1f0407561c5671b949b3214b911",
 
   // Informations facultatives affichées sous le bouton
-  taille: "114 Mo",       // ex. "85 Mo"
+  taille: "115 Mo",       // ex. "85 Mo"
   dateSortie: "18 décembre 2026"    // ex. "15 novembre 2026"
 };
