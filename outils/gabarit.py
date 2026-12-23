@@ -51,6 +51,7 @@ ADRESSES = {
     'telecharger': ('/telecharger/', '/en/download/'),
     'faq': ('/faq/', '/en/faq/'),
     'feuille-de-route': ('/feuille-de-route/', '/en/roadmap/'),
+    'confidentialite': ('/confidentialite/', '/en/privacy/'),
     'mentions': ('/mentions.html', '/en/legal.html'),
 }
 ICONES = {'accueil': 'i-accueil', 'fonctionnalites': 'i-blocs', 'nouveautes': 'i-nouvelle', 'telecharger': 'i-telechargement', 'faq': 'i-aide', 'feuille-de-route': 'i-route'}
@@ -70,6 +71,7 @@ def nom(cle):
         'telecharger': L('Télécharger', 'Download'),
         'faq': 'FAQ',
         'feuille-de-route': L('Feuille de route', 'Roadmap'),
+        'confidentialite': L('Confidentialité', 'Privacy'),
         'mentions': L('Mentions légales', 'Legal notice'),
     }[cle]
 
@@ -280,7 +282,7 @@ def pied(actif):
       </nav>
       <nav class="pied-colonne" aria-labelledby="pied-projet">
         <p class="pied-titre" id="pied-projet">{L('Projet', 'Project')}</p>
-        <ul><li>{lien_externe(RELEASES, L('Versions sur GitHub', 'Releases on GitHub'))}</li><li><a href="{url('mentions')}">{L('Mentions légales et licences', 'Legal notice and licenses')}</a></li><li><a href="{url(actif, autre)}" lang="{autre}" hreflang="{autre}">{'English version' if autre == 'en' else 'Version française'}</a></li></ul>
+        <ul><li>{lien_externe(RELEASES, L('Versions sur GitHub', 'Releases on GitHub'))}</li>{liens('confidentialite')}<li><a href="{url('mentions')}">{L('Mentions légales et licences', 'Legal notice and licenses')}</a></li><li><a href="{url(actif, autre)}" lang="{autre}" hreflang="{autre}">{'English version' if autre == 'en' else 'Version française'}</a></li></ul>
       </nav>
     </div>
     <div class="conteneur pied-bas">

@@ -44,9 +44,14 @@ python3 outils/generer.py --verifier   dit si une page n'est plus à jour
 
 Python 3 suffit, sans rien installer. Envoie ensuite sur GitHub les fichiers `outils/` et les pages générées.
 
-## Avertissement Windows SmartScreen
+## Avertissement de Windows
 
-L'installateur n'étant pas signé numériquement, Windows affichera « Windows a protégé votre ordinateur » à l'installation. Le site l'explique aux visiteurs. Seul un certificat de signature de code (payant) supprime cet avertissement.
+L'installateur n'est pas signé numériquement. Windows peut donc :
+
+- afficher « Windows a protégé votre ordinateur » (SmartScreen) : on peut continuer par *Informations complémentaires* › *Exécuter quand même* ;
+- le bloquer complètement si le **Contrôle intelligent des applications** de Windows 11 est actif : il n'y a pas de bouton pour continuer.
+
+Le site l'explique aux visiteurs. La version Microsoft Store, signée par Microsoft, n'a pas ce problème : voir `boutique/LISEZ-MOI.md` dans le dépôt du navigateur.
 
 ## Captures d'écran
 
@@ -72,6 +77,7 @@ Chaque sujet a sa page, dans son propre dossier (l'adresse se termine par `/`) :
 | `/telecharger/` | `/en/download/` | Téléchargement, installation en trois étapes, vérification du fichier |
 | `/faq/` | `/en/faq/` | Questions fréquentes (chaque question a son ancre, par exemple `/faq/#telephone`) |
 | `/feuille-de-route/` | `/en/roadmap/` | Ce qui est prévu et ce qui est déjà livré |
+| `/confidentialite/` | `/en/privacy/` | Politique de confidentialité (demandée aussi par le Microsoft Store) |
 | `/mentions.html` | `/en/legal.html` | Mentions légales et licences |
 
 Les anciens liens de la page unique (`…/#faq`, `…/#installation`…) redirigent vers la bonne page, et `/download` mène à `/telecharger/`.

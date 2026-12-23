@@ -518,7 +518,10 @@ figcaption, .legende { color: var(--texte-3); font-size: 13px; text-align: cente
 .titre-section:first-child { margin-top: 0; }
 .contenu-texte { padding: 8px 26px 18px; }
 .contenu-texte h2 { font-size: 16px; margin: 22px 0 8px; }
-.contenu-texte p { color: var(--texte-2); font-size: 14.5px; }
+.contenu-texte p, .contenu-texte li { color: var(--texte-2); font-size: 14.5px; }
+.contenu-texte ul { margin: 8px 0; padding-left: 20px; }
+.contenu-texte li { margin: 8px 0; overflow-wrap: anywhere; }
+.contenu-texte li strong { color: var(--texte); }
 .lien-aide { margin-top: 14px; }
 .bloc-statut { display: flex; flex-direction: column; align-items: flex-start; }
 .bloc-statut .statut { width: 100%; }
