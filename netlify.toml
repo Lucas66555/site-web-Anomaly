@@ -32,3 +32,21 @@
   from = "/installation"
   to = "/telecharger/"
   status = 301
+
+[[redirects]]
+  from = "/en/legal"
+  to = "/en/legal.html"
+  status = 301
+
+# Outils de génération des pages : inutiles aux visiteurs.
+[[redirects]]
+  from = "/outils/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+# Adresse inconnue dans la partie anglaise : page 404 en anglais (404.html sert le reste du site).
+[[redirects]]
+  from = "/en/*"
+  to = "/en/404.html"
+  status = 404

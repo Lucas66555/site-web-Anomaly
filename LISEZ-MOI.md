@@ -27,11 +27,22 @@ Le fichier `.exe` se crée avec `creer-installateur.bat` sur un PC Windows, ou s
 
 ## À chaque nouvelle version
 
-Modifie dans `config.js` : `version`, `downloadUrl`, `sha256`, éventuellement `taille` et `dateSortie`. Toutes les pages affichent alors la nouvelle version, le bon lien et la bonne empreinte.
+Modifie dans `config.js` : `version`, `downloadUrl`, `sha256`, `taille` et `dateSortie` (au format année-mois-jour, par exemple `2026-12-18`). Toutes les pages, en français et en anglais, affichent alors la nouvelle version, le bon lien et la bonne empreinte.
 
-Facultatif : ajoute la nouvelle version en haut de l'« Historique des versions », dans `nouveautes/index.html`, et passe le badge « Actuelle » sur elle.
+Les textes qui annoncent une version s'adaptent tout seuls : tant que `version` est inférieure à `1.3.0`, la 1.3 est indiquée « En préparation » ; dès que `version` vaut `1.3.0` ou plus, elle est indiquée « Disponible » et rejoint l'historique. Les éléments concernés portent les attributs `data-avant="1.3.0"` et `data-depuis="1.3.0"`.
 
-Les pages Nouveautés et Fonctionnalités s'adaptent toutes seules à la version : tant que `version` est inférieure à `1.2.0`, la 1.2 y est indiquée « en préparation » ; dès que `version` vaut `1.2.0` ou plus, elle est indiquée « disponible » et la carte 1.2.0 de l'historique apparaît, avec la date de `dateSortie`. Les éléments concernés portent les attributs `data-avant-1-2` et `data-apres-1-2` (et `data-avant-1-1` / `data-apres-1-1` pour la 1.1).
+Pour présenter une version suivante, change les textes dans `outils/generer.py` (voir ci-dessous).
+
+## Modifier les textes ou les pages
+
+**Les pages HTML sont générées : ne les modifie pas à la main.** Les textes sont dans `outils/generer.py`, dans les deux langues côte à côte : `L('français', 'English')`. L'en-tête, le menu et le pied de page sont dans `outils/gabarit.py`.
+
+```
+python3 outils/generer.py              écrit toutes les pages et sitemap.xml
+python3 outils/generer.py --verifier   dit si une page n'est plus à jour
+```
+
+Python 3 suffit, sans rien installer. Envoie ensuite sur GitHub les fichiers `outils/` et les pages générées.
 
 ## Avertissement Windows SmartScreen
 
@@ -39,13 +50,13 @@ L'installateur n'étant pas signé numériquement, Windows affichera « Windows 
 
 ## Captures d'écran
 
-Les captures de `captures/` viennent de la vraie application, avec des données d'exemple (serveur, favoris, serveurs Discord). Pour les refaire après un changement d'interface, garde les mêmes noms de fichiers et une taille de 1800 × 1125 pixels (vignettes `-mini` : 480 × 300).
+Les captures de `captures/` (en français) et `captures/en/` (en anglais) viennent de la vraie application, avec des données d'exemple. Pour les refaire après un changement d'interface, garde les mêmes noms de fichiers et une taille de 1800 × 1125 pixels (vignettes `-mini` : 480 × 300). `apercu-partage.jpg` (1200 × 630) est l'image affichée quand on partage un lien du site.
 
 Chaque capture existe en deux versions : thème sombre (`accueil.webp`) et thème clair (`accueil-clair.webp`). Le site affiche celle qui correspond au thème choisi par le visiteur.
 
 ## Apparence du site
 
-Le site reprend la direction artistique du navigateur : mêmes couleurs, mêmes polices, mêmes composants (cartes, boutons, badges SCP). Si tu modifies les couleurs de l'application (`pages/theme.css` dans le dépôt du navigateur), reporte-les en haut de `style.css`.
+Le site reprend la direction artistique du navigateur : mêmes couleurs, mêmes polices, mêmes composants (cartes, boutons, badges SCP). Si tu modifies les couleurs de l'application (`pages/theme.css` dans le dépôt du navigateur), reporte-les en haut de `style.css`. Les variantes lisibles de chaque couleur d'accent (texte, bouton) sont dans `theme.js`.
 
 Comme dans le navigateur, le visiteur peut passer en thème clair ou sombre et choisir une couleur d'accent. Ce choix est enregistré dans son navigateur (stockage local) et n'est jamais envoyé à un serveur. C'est `theme.js` qui l'applique avant l'affichage de la page, pour éviter un clignement.
 
@@ -53,19 +64,19 @@ Comme dans le navigateur, le visiteur peut passer en thème clair ou sombre et c
 
 Chaque sujet a sa page, dans son propre dossier (l'adresse se termine par `/`) :
 
-| Adresse | Fichier | Contenu |
+| Français | Anglais | Contenu |
 |---|---|---|
-| `/` | `index.html` | Accueil : présentation, bouton de téléchargement, liens vers les autres pages |
-| `/fonctionnalites/` | `fonctionnalites/index.html` | Ce que fait Anomaly, avec captures |
-| `/nouveautes/` | `nouveautes/index.html` | La version 1.2, rappel de la 1.1 avec la galerie, essai des thèmes, historique des versions |
-| `/telecharger/` | `telecharger/index.html` | Téléchargement, installation en trois étapes, vérification du fichier |
-| `/faq/` | `faq/index.html` | Questions fréquentes (chaque question a son ancre, par exemple `/faq/#telephone`) |
-| `/feuille-de-route/` | `feuille-de-route/index.html` | Ce qui est prévu et ce qui est déjà livré |
-| `/mentions.html` | `mentions.html` | Mentions légales et licences |
+| `/` | `/en/` | Accueil : présentation, bouton de téléchargement, liens vers les autres pages |
+| `/fonctionnalites/` | `/en/features/` | Ce que fait Anomaly, avec captures |
+| `/nouveautes/` | `/en/whats-new/` | La version 1.3 et ses captures, rappel de la 1.2, essai des thèmes, historique des versions |
+| `/telecharger/` | `/en/download/` | Téléchargement, installation en trois étapes, vérification du fichier |
+| `/faq/` | `/en/faq/` | Questions fréquentes (chaque question a son ancre, par exemple `/faq/#telephone`) |
+| `/feuille-de-route/` | `/en/roadmap/` | Ce qui est prévu et ce qui est déjà livré |
+| `/mentions.html` | `/en/legal.html` | Mentions légales et licences |
 
 Les anciens liens de la page unique (`…/#faq`, `…/#installation`…) redirigent vers la bonne page, et `/download` mène à `/telecharger/`.
 
-**L'en-tête, le menu et le pied de page sont recopiés dans chaque page.** Pour ajouter une page ou changer un lien du menu, fais la même modification dans les sept fichiers HTML, et ajoute la page à `sitemap.xml`.
+Le visiteur change de langue avec le bouton EN / FR de l'en-tête, ou dans le menu ☰ sur téléphone. Le site ne redirige jamais tout seul selon la langue.
 
 Sur téléphone et tablette (moins de 960 pixels de large), le menu de l'en-tête est remplacé par un bouton ☰ qui ouvre la liste des pages.
 
@@ -73,9 +84,8 @@ Sur téléphone et tablette (moins de 960 pixels de large), le menu de l'en-têt
 
 | Fichier | Rôle |
 |---|---|
-| `index.html` et les dossiers de pages | Les pages (voir ci-dessus) |
-| `mentions.html` | Mentions légales et licences |
-| `404.html` | Page d'erreur |
+| `outils/` | **Les textes du site et le générateur des pages** |
+| `index.html`, `mentions.html`, `404.html`, `en/` et les dossiers de pages | Les pages générées (voir ci-dessus) |
 | `config.js` | **Le seul fichier à modifier à chaque version** |
 | `style.css`, `script.js` | Mise en forme et comportement |
 | `theme.js` | Thème clair ou sombre et couleur d'accent choisis par le visiteur, redirection des anciens liens |
@@ -83,7 +93,7 @@ Sur téléphone et tablette (moins de 960 pixels de large), le menu de l'en-têt
 | `logo.svg`, `favicon.svg` | Logo |
 | `captures/` | Captures d'écran du navigateur (WebP) et image d'aperçu pour les réseaux sociaux |
 | `polices/` | Polices Inter et JetBrains Mono, hébergées sur le site (licence SIL OFL) |
-| `netlify.toml` | En-têtes de sécurité (CSP, etc.) et adresses courtes (`/download`) |
+| `netlify.toml` | En-têtes de sécurité (CSP, etc.) adresses courtes (`/download`), page d'erreur en anglais |
 | `robots.txt`, `sitemap.xml` | Indexation par les moteurs de recherche |
 
 ## Dépôts du projet
