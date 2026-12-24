@@ -29,7 +29,7 @@ Le fichier `.exe` se crée avec `creer-installateur.bat` sur un PC Windows, ou s
 
 Modifie dans `config.js` : `version`, `downloadUrl`, `sha256`, `taille` et `dateSortie` (au format année-mois-jour, par exemple `2026-12-18`). Toutes les pages, en français et en anglais, affichent alors la nouvelle version, le bon lien et la bonne empreinte.
 
-Les textes qui annoncent une version s'adaptent tout seuls : tant que `version` est inférieure à `1.3.1`, la 1.3 est indiquée « En préparation » ; dès que `version` vaut `1.3.1` ou plus, elle est indiquée « Disponible » et rejoint l'historique. Les éléments concernés portent les attributs `data-avant="1.3.1"` et `data-depuis="1.3.1"`.
+Les textes qui annoncent une version s'adaptent tout seuls : tant que `version` est inférieure à `1.3.2`, la 1.3 est indiquée « En préparation » ; dès que `version` vaut `1.3.2` ou plus, elle est indiquée « Disponible » et rejoint l'historique. Les éléments concernés portent les attributs `data-avant="1.3.2"` et `data-depuis="1.3.2"`.
 
 Pour présenter une version suivante, change les textes dans `outils/generer.py` (voir ci-dessous).
 

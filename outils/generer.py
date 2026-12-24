@@ -13,7 +13,7 @@ import sys
 import gabarit as g
 from gabarit import L, avant, bouton, capture, carte_info, coches, depuis, entete_section, ic, intertitre, lien_externe, nom, nouveaute, suite, tete_page, url
 
-V = '1.3.1'  # version que ces pages présentent comme la nouveauté
+V = '1.3.2'  # version que ces pages présentent comme la nouveauté
 VERSIONS = [('1.2.0', '2026-12-18'), ('1.1.1', '2026-12-18'), ('1.0.0', '2026-11-17')]
 MOIS = {'fr': ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
         'en': ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']}
