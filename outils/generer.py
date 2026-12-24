@@ -13,7 +13,7 @@ import sys
 import gabarit as g
 from gabarit import L, avant, bouton, capture, carte_info, coches, depuis, entete_section, ic, intertitre, lien_externe, nom, nouveaute, suite, tete_page, url
 
-V = '1.3.1'  # version que ces pages présentent comme la nouveauté
+V = '1.3.2'  # version que ces pages présentent comme la nouveauté
 VERSIONS = [('1.2.0', '2026-12-18'), ('1.1.1', '2026-12-18'), ('1.0.0', '2026-11-17')]
 MOIS = {'fr': ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
         'en': ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']}
@@ -382,7 +382,7 @@ def telecharger():
         </div>
 
         <div class="grille-cartes trois grille-infos">
-{carte_info('i-ecran', L('Configuration', 'Requirements'), L('Windows 10 ou 11, 64 bits. Le téléchargement pèse environ <span data-size>115 Mo</span>. Pas de version pour Mac, Linux ni téléphone pour l’instant.', 'Windows 10 or 11, 64-bit. The download is about <span data-size>115 MB</span>. No version for Mac, Linux or phones for now.'))}
+{carte_info('i-ecran', L('Configuration', 'Requirements'), L('Windows 10 ou 11, 64 bits. Le téléchargement pèse environ <span data-size>117 Mo</span>. Pas de version pour Mac, Linux ni téléphone pour l’instant.', 'Windows 10 or 11, 64-bit. The download is about <span data-size>117 MB</span>. No version for Mac, Linux or phones for now.'))}
 {carte_info('i-recharger', L('Mettre à jour', 'Update'), mise_a_jour())}
 {carte_info('i-fichier', L('Désinstaller', 'Uninstall'), L('Comme n’importe quel logiciel : Paramètres Windows → Applications → Anomaly → Désinstaller.', 'Like any other software: Windows Settings → Apps → Anomaly → Uninstall.'))}
         </div>

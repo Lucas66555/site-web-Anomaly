@@ -29,7 +29,7 @@ with open(os.path.join(RACINE, 'config.js'), encoding='utf-8') as f:
 
 
 # --- Ce qui dépend de la version publiée (config.js) ---
-# depuis('1.3.1') : affiché quand le site propose la 1.3.1 ou plus ; avant('1.3.1') : l'inverse.
+# depuis('1.3.2') : affiché quand le site propose la 1.3.2 ou plus ; avant('1.3.2') : l'inverse.
 # script.js refait ce calcul dans la page : changer config.js suffit donc à basculer le site.
 def _numero(v):
     return [int(n) for n in v.split('.')]
