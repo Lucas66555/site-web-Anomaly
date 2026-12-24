@@ -22,7 +22,19 @@
 
   var racine = document.documentElement;
   racine.classList.add('js');
-  var ACCENTS = ['#e0263f', '#f26b1d', '#e5a50a', '#2fbf71', '#14b8c4', '#3b82f6', '#8b5cf6', '#ec4899'];
+  // Pour chaque couleur, les variantes lisibles calculées par le navigateur (principal/couleurs.js) :
+  // texte en thème sombre, texte en thème clair, bouton plein, texte du bouton, bouton survolé.
+  var VARIANTES = {
+    '#e0263f': ['#e96375', '#b31e32', '#e0263f', '#ffffff', '#c12136'],
+    '#f26b1d': ['#f26b1d', '#a04713', '#c25617', '#ffffff', '#a74a14'],
+    '#e5a50a': ['#e5a50a', '#805c06', '#e5a50a', '#15161b', '#e9b22c'],
+    '#2fbf71': ['#2fbf71', '#1b6f42', '#2fbf71', '#15161b', '#4cc885'],
+    '#14b8c4': ['#14b8c4', '#0c6e76', '#14b8c4', '#15161b', '#35c2cc'],
+    '#3b82f6': ['#4f8ff7', '#2a5eb1', '#3472d8', '#ffffff', '#2d62ba'],
+    '#8b5cf6': ['#a079f8', '#6c48c0', '#8558ec', '#ffffff', '#724ccb'],
+    '#ec4899': ['#ee57a1', '#a5326b', '#cb3e84', '#ffffff', '#af3572']
+  };
+  var ACCENTS = Object.keys(VARIANTES);
   var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
 
   function lire(cle) {
@@ -46,8 +58,9 @@
     racine.setAttribute('data-choix-theme', choixTheme);
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', theme === 'clair' ? '#e9ebf0' : '#0e0f13');
-    if (accent === ACCENTS[0]) racine.style.removeProperty('--accent');
-    else racine.style.setProperty('--accent', accent);
+    var v = VARIANTES[accent];
+    var couleurs = { '--accent': accent, '--accent-texte': theme === 'clair' ? v[1] : v[0], '--accent-fond': v[2], '--sur-accent': v[3], '--accent-survol': v[4] };
+    Object.keys(couleurs).forEach(function (nom) { racine.style.setProperty(nom, couleurs[nom]); });
     var evenement;
     try {
       evenement = new CustomEvent('anomaly:apparence', { detail: { theme: theme, choix: choixTheme, accent: accent } });

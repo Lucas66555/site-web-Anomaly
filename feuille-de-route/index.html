@@ -1,22 +1,27 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="sombre">
+<!-- Page générée par outils/generer.py : modifie les textes là-bas, pas ici. -->
+<html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Feuille de route — Anomaly</title>
-<meta name="description" content="Les fonctions prévues pour Anomaly (installateurs macOS et Linux) et celles déjà livrées : bloqueur de publicités, extensions Chrome, navigation privée, anglais.">
+<meta name="description" content="Les fonctions prévues pour Anomaly (installateurs macOS et Linux) et celles déjà livrées, version par version.">
 <meta name="theme-color" content="#0e0f13">
 <link rel="canonical" href="https://navigateuranomaly.netlify.app/feuille-de-route/">
+<link rel="alternate" hreflang="fr" href="https://navigateuranomaly.netlify.app/feuille-de-route/">
+<link rel="alternate" hreflang="en" href="https://navigateuranomaly.netlify.app/en/roadmap/">
+<link rel="alternate" hreflang="x-default" href="https://navigateuranomaly.netlify.app/feuille-de-route/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Anomaly">
 <meta property="og:url" content="https://navigateuranomaly.netlify.app/feuille-de-route/">
 <meta property="og:title" content="Feuille de route — Anomaly">
-<meta property="og:description" content="Les fonctions prévues pour Anomaly (installateurs macOS et Linux) et celles déjà livrées : bloqueur de publicités, extensions Chrome, navigation privée, anglais.">
+<meta property="og:description" content="Les fonctions prévues pour Anomaly (installateurs macOS et Linux) et celles déjà livrées, version par version.">
 <meta property="og:image" content="https://navigateuranomaly.netlify.app/captures/apercu-partage.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Page d’accueil du navigateur Anomaly">
 <meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preload" href="/polices/inter.woff2" as="font" type="font/woff2" crossorigin>
@@ -36,11 +41,12 @@
         <a class="lien-nav" href="/faq/"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-aide"/></svg><span>FAQ</span></a>
       </nav>
       <div class="actions-entete">
+        <a class="bouton-icone bouton-langue" href="/en/roadmap/" lang="en" hreflang="en" aria-label="Read this page in English" title="English">EN</a>
         <button type="button" class="bouton-icone js-seulement" id="bouton-theme" aria-label="Changer de thème" title="Changer de thème">
           <svg class="ic si-sombre" aria-hidden="true"><use href="/icones.svg#i-soleil"/></svg>
           <svg class="ic si-clair" aria-hidden="true"><use href="/icones.svg#i-lune"/></svg>
         </button>
-        <a class="bouton principal bouton-entete" href="/telecharger/"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-telechargement"/></svg><span class="label">Télécharger</span></a>
+        <a class="bouton principal bouton-entete" href="/telecharger/" aria-label="Télécharger"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-telechargement"/></svg><span class="label">Télécharger</span></a>
         <button type="button" class="bouton-icone bouton-menu" id="bouton-menu" aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu">
           <svg class="ic si-ferme" aria-hidden="true"><use href="/icones.svg#i-menu"/></svg>
           <svg class="ic si-ouvert" aria-hidden="true"><use href="/icones.svg#i-fermer"/></svg>
@@ -64,7 +70,7 @@
         </a></li>
         <li><a class="lien-menu" href="/nouveautes/">
           <span class="pastille"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-nouvelle"/></svg></span>
-          <span class="lien-menu-texte"><span class="lien-menu-titre">Nouveautés</span><span class="lien-menu-desc">La version 1.2 et l’historique</span></span>
+          <span class="lien-menu-texte"><span class="lien-menu-titre">Nouveautés</span><span class="lien-menu-desc">La version 1.3 et l’historique</span></span>
           <svg class="ic fleche" aria-hidden="true"><use href="/icones.svg#i-suivant"/></svg>
         </a></li>
         <li><a class="lien-menu" href="/telecharger/">
@@ -84,7 +90,13 @@
         </a></li>
       </ul>
       <div class="menu-pied">
-        <div class="menu-theme"><span>Thème</span>
+        <div class="menu-reglage"><span>Langue</span>
+        <div class="segments petits">
+          <a class="segment actif" href="/feuille-de-route/" lang="fr" hreflang="fr" aria-current="true">Français</a>
+          <a class="segment" href="/en/roadmap/" lang="en" hreflang="en">English</a>
+        </div>
+        </div>
+        <div class="menu-reglage"><span>Thème</span>
         <div class="segments petits" role="group" aria-label="Thème">
           <button type="button" class="segment" data-theme-choix="sombre"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-lune"/></svg>Sombre</button>
           <button type="button" class="segment" data-theme-choix="clair"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-soleil"/></svg>Clair</button>
@@ -114,15 +126,44 @@
     <section class="section">
       <div class="conteneur etroit">
         <div class="titre-section"><h2 class="titre-section-texte">Prévu</h2></div>
+        <div class="carte fiche" data-avant="1.3.1">
+          <p class="bandeau"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-nouvelle"/></svg>Prochaine version · 1.3</p>
+          <ul class="liste-fiche">
+            <li><span class="numero">v1.3</span><span class="intitule">Mises à jour automatiques</span><span class="badge euclid">Prêt</span></li>
+            <li><span class="numero">v1.3</span><span class="intitule">Favoris en dossiers</span><span class="badge euclid">Prêt</span></li>
+            <li><span class="numero">v1.3</span><span class="intitule">Mots de passe enregistrés</span><span class="badge euclid">Prêt</span></li>
+            <li><span class="numero">v1.3</span><span class="intitule">Suggestions dans la barre d’adresse</span><span class="badge euclid">Prêt</span></li>
+            <li><span class="numero">v1.3</span><span class="intitule">Plusieurs serveurs RP, avec alerte</span><span class="badge euclid">Prêt</span></li>
+            <li><span class="numero">v1.3</span><span class="intitule">Tes propres fiches SCP</span><span class="badge euclid">Prêt</span></li>
+            <li><span class="numero">v1.3</span><span class="intitule">Navigateur par défaut</span><span class="badge euclid">Prêt</span></li>
+            <li><span class="numero">v1.3</span><span class="intitule">Onglets en veille</span><span class="badge euclid">Prêt</span></li>
+            <li><span class="numero">v1.3</span><span class="intitule">Textes lisibles partout</span><span class="badge euclid">Prêt</span></li>
+          </ul>
+        </div>
         <div class="carte fiche">
           <p class="bandeau"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-cadenas"/></svg>Feuille de route · accès public</p>
           <ul class="liste-fiche">
             <li><span class="numero">ANO-006</span><span class="intitule">Installateurs pour macOS et Linux</span><span class="badge">Prévu</span></li>
+            <li><span class="numero">ANO-007</span><span class="intitule">Version Microsoft Store, sans avertissement de Windows</span><span class="badge">Prévu</span></li>
           </ul>
         </div>
-        <p class="aide note-route">Aucune date n’est promise, et l’ordre peut changer.</p>
+        <p class="aide note-route">Aucune date n’est promise, et l’ordre peut changer. <a href="https://github.com/Lucas66555/anomaly-releases/issues" rel="noopener">Propose une idée sur GitHub<svg class="ic mini" aria-hidden="true"><use href="/icones.svg#i-externe"/></svg></a></p>
 
         <div class="titre-section"><h2 class="titre-section-texte">Déjà livré</h2></div>
+        <div class="carte fiche" data-depuis="1.3.1" hidden>
+          <p class="bandeau"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-fichier"/></svg>Archives · version 1.3</p>
+          <ul class="liste-fiche">
+            <li><span class="numero">v1.3</span><span class="intitule">Mises à jour automatiques</span><span class="badge safe">Livré</span></li>
+            <li><span class="numero">v1.3</span><span class="intitule">Favoris en dossiers</span><span class="badge safe">Livré</span></li>
+            <li><span class="numero">v1.3</span><span class="intitule">Mots de passe enregistrés</span><span class="badge safe">Livré</span></li>
+            <li><span class="numero">v1.3</span><span class="intitule">Suggestions dans la barre d’adresse</span><span class="badge safe">Livré</span></li>
+            <li><span class="numero">v1.3</span><span class="intitule">Plusieurs serveurs RP, avec alerte</span><span class="badge safe">Livré</span></li>
+            <li><span class="numero">v1.3</span><span class="intitule">Tes propres fiches SCP</span><span class="badge safe">Livré</span></li>
+            <li><span class="numero">v1.3</span><span class="intitule">Navigateur par défaut</span><span class="badge safe">Livré</span></li>
+            <li><span class="numero">v1.3</span><span class="intitule">Onglets en veille</span><span class="badge safe">Livré</span></li>
+            <li><span class="numero">v1.3</span><span class="intitule">Textes lisibles partout</span><span class="badge safe">Livré</span></li>
+          </ul>
+        </div>
         <div class="carte fiche">
           <p class="bandeau"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-fichier"/></svg>Archives · version 1.2</p>
           <ul class="liste-fiche">
@@ -138,7 +179,7 @@
           <p class="bandeau"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-fichier"/></svg>Archives · version 1.1</p>
           <ul class="liste-fiche">
             <li><span class="numero">v1.1</span><span class="intitule">Nouvelle interface, thèmes clair, sombre et système</span><span class="badge safe">Livré</span></li>
-            <li><span class="numero">v1.1</span><span class="intitule">Huit couleurs d’accent</span><span class="badge safe">Livré</span></li>
+            <li><span class="numero">v1.1</span><span class="intitule">Couleur d’accent au choix</span><span class="badge safe">Livré</span></li>
             <li><span class="numero">v1.1</span><span class="intitule">Autorisations des sites (caméra, micro, position, notifications)</span><span class="badge safe">Livré</span></li>
             <li><span class="numero">v1.1</span><span class="intitule">Raccourcis clavier des navigateurs</span><span class="badge safe">Livré</span></li>
             <li><span class="numero">v1.1</span><span class="intitule">Alerte quand une nouvelle version est publiée</span><span class="badge safe">Livré</span></li>
@@ -154,9 +195,9 @@
           <div class="suite-texte">
             <p class="surtitre">Et ensuite ?</p>
             <h2>Ce qui est déjà disponible</h2>
-            <p>Serveur RP en page d’accueil, base SCP, annuaire Discord, extensions Chrome, bloqueur de publicités : tout fonctionne dès aujourd’hui.</p>
+            <p>Serveurs RP en page d’accueil, base SCP, annuaire Discord, extensions Chrome, bloqueur de publicités : tout fonctionne dès aujourd’hui.</p>
           </div>
-          <div class="suite-actions"><a class="bouton principal grand" href="/fonctionnalites/"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-blocs"/></svg><span>Voir les fonctionnalités</span></a><a class="bouton  grand" href="/telecharger/"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-telechargement"/></svg><span>Télécharger</span></a></div>
+          <div class="suite-actions"><a class="bouton principal grand" href="/fonctionnalites/"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-blocs"/></svg><span>Voir les fonctionnalités</span></a><a class="bouton grand" href="/telecharger/"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-telechargement"/></svg><span>Télécharger</span></a></div>
         </div>
       </div>
     </section>
@@ -174,11 +215,11 @@
       </nav>
       <nav class="pied-colonne" aria-labelledby="pied-aide">
         <p class="pied-titre" id="pied-aide">Aide</p>
-        <ul><li><a href="/telecharger/">Télécharger</a></li><li><a href="/telecharger/#verification">Vérifier son fichier</a></li><li><a href="/faq/">FAQ</a></li></ul>
+        <ul><li><a href="/telecharger/">Télécharger</a></li><li><a href="/telecharger/#verification">Vérifier son fichier</a></li><li><a href="/faq/">FAQ</a></li><li><a href="https://github.com/Lucas66555/anomaly-releases/issues" rel="noopener">Signaler un problème<svg class="ic mini" aria-hidden="true"><use href="/icones.svg#i-externe"/></svg></a></li></ul>
       </nav>
       <nav class="pied-colonne" aria-labelledby="pied-projet">
         <p class="pied-titre" id="pied-projet">Projet</p>
-        <ul><li><a href="https://github.com/Lucas66555/anomaly-releases/releases" rel="noopener">Versions sur GitHub<svg class="ic mini" aria-hidden="true"><use href="/icones.svg#i-externe"/></svg></a></li><li><a href="/mentions.html">Mentions légales et licences</a></li></ul>
+        <ul><li><a href="https://github.com/Lucas66555/anomaly-releases/releases" rel="noopener">Versions sur GitHub<svg class="ic mini" aria-hidden="true"><use href="/icones.svg#i-externe"/></svg></a></li><li><a href="/confidentialite/">Confidentialité</a></li><li><a href="/mentions.html">Mentions légales et licences</a></li><li><a href="/en/roadmap/" lang="en" hreflang="en">English version</a></li></ul>
       </nav>
     </div>
     <div class="conteneur pied-bas">

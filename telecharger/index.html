@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="sombre">
+<!-- Page générée par outils/generer.py : modifie les textes là-bas, pas ici. -->
+<html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,6 +8,9 @@
 <meta name="description" content="Télécharge Anomaly, le navigateur gratuit des communautés RP et SCP, pour Windows 10 et 11 : installateur, guide en trois étapes et vérification du fichier.">
 <meta name="theme-color" content="#0e0f13">
 <link rel="canonical" href="https://navigateuranomaly.netlify.app/telecharger/">
+<link rel="alternate" hreflang="fr" href="https://navigateuranomaly.netlify.app/telecharger/">
+<link rel="alternate" hreflang="en" href="https://navigateuranomaly.netlify.app/en/download/">
+<link rel="alternate" hreflang="x-default" href="https://navigateuranomaly.netlify.app/telecharger/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Anomaly">
 <meta property="og:url" content="https://navigateuranomaly.netlify.app/telecharger/">
@@ -17,6 +21,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Page d’accueil du navigateur Anomaly">
 <meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preload" href="/polices/inter.woff2" as="font" type="font/woff2" crossorigin>
@@ -36,11 +41,12 @@
         <a class="lien-nav" href="/faq/"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-aide"/></svg><span>FAQ</span></a>
       </nav>
       <div class="actions-entete">
+        <a class="bouton-icone bouton-langue" href="/en/download/" lang="en" hreflang="en" aria-label="Read this page in English" title="English">EN</a>
         <button type="button" class="bouton-icone js-seulement" id="bouton-theme" aria-label="Changer de thème" title="Changer de thème">
           <svg class="ic si-sombre" aria-hidden="true"><use href="/icones.svg#i-soleil"/></svg>
           <svg class="ic si-clair" aria-hidden="true"><use href="/icones.svg#i-lune"/></svg>
         </button>
-        <a class="bouton principal bouton-entete" href="/telecharger/" aria-current="page"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-telechargement"/></svg><span class="label">Télécharger</span></a>
+        <a class="bouton principal bouton-entete" href="/telecharger/" aria-current="page" aria-label="Télécharger"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-telechargement"/></svg><span class="label">Télécharger</span></a>
         <button type="button" class="bouton-icone bouton-menu" id="bouton-menu" aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu">
           <svg class="ic si-ferme" aria-hidden="true"><use href="/icones.svg#i-menu"/></svg>
           <svg class="ic si-ouvert" aria-hidden="true"><use href="/icones.svg#i-fermer"/></svg>
@@ -64,7 +70,7 @@
         </a></li>
         <li><a class="lien-menu" href="/nouveautes/">
           <span class="pastille"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-nouvelle"/></svg></span>
-          <span class="lien-menu-texte"><span class="lien-menu-titre">Nouveautés</span><span class="lien-menu-desc">La version 1.2 et l’historique</span></span>
+          <span class="lien-menu-texte"><span class="lien-menu-titre">Nouveautés</span><span class="lien-menu-desc">La version 1.3 et l’historique</span></span>
           <svg class="ic fleche" aria-hidden="true"><use href="/icones.svg#i-suivant"/></svg>
         </a></li>
         <li><a class="lien-menu" href="/telecharger/" aria-current="page">
@@ -84,7 +90,13 @@
         </a></li>
       </ul>
       <div class="menu-pied">
-        <div class="menu-theme"><span>Thème</span>
+        <div class="menu-reglage"><span>Langue</span>
+        <div class="segments petits">
+          <a class="segment actif" href="/telecharger/" lang="fr" hreflang="fr" aria-current="true">Français</a>
+          <a class="segment" href="/en/download/" lang="en" hreflang="en">English</a>
+        </div>
+        </div>
+        <div class="menu-reglage"><span>Thème</span>
         <div class="segments petits" role="group" aria-label="Thème">
           <button type="button" class="segment" data-theme-choix="sombre"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-lune"/></svg>Sombre</button>
           <button type="button" class="segment" data-theme-choix="clair"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-soleil"/></svg>Clair</button>
@@ -151,7 +163,8 @@
           <li class="etape">
             <p class="numero-etape">Étape 03</p>
             <h3>Si Windows affiche un avertissement</h3>
-            <p>L’installateur n’est pas encore signé numériquement (un certificat de signature est payant), donc SmartScreen peut afficher « Windows a protégé votre ordinateur ». Si tu as téléchargé le fichier depuis ce site, clique sur <strong>Informations complémentaires</strong>, puis sur <strong>Exécuter quand même</strong>.</p>
+            <p>L’installateur n’est pas encore signé numériquement. Si tu vois « Windows a protégé votre ordinateur » et que le fichier vient de ce site, clique sur <strong>Informations complémentaires</strong>, puis sur <strong>Exécuter quand même</strong>.</p>
+            <p>Si le message parle du <strong>Contrôle intelligent des applications</strong>, Windows 11 ne laisse pas installer Anomaly : <a href="/faq/#avertissement">que faire ?</a></p>
           </li>
         </ol>
 
@@ -173,12 +186,12 @@
           <article class="carte-info reveal">
             <span class="pastille"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-ecran"/></svg></span>
             <h3>Configuration</h3>
-            <p>Windows 10 ou 11, 64 bits. Le téléchargement pèse <span data-size>114 Mo</span>. Pas de version pour Mac, Linux ni téléphone pour l’instant.</p>
+            <p>Windows 10 ou 11, 64 bits. Le téléchargement pèse environ <span data-size>115 Mo</span>. Pas de version pour Mac, Linux ni téléphone pour l’instant.</p>
           </article>
           <article class="carte-info reveal">
             <span class="pastille"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-recharger"/></svg></span>
             <h3>Mettre à jour</h3>
-            <p>Télécharge la nouvelle version et installe-la par-dessus : onglets, favoris, historique et réglages sont conservés. Depuis la 1.1, Anomaly te prévient quand une version sort.</p>
+            <p><span data-avant="1.3.1">Télécharge la nouvelle version et installe-la par-dessus l’ancienne : onglets, favoris, historique et réglages sont conservés. Anomaly te prévient au démarrage quand une version sort.</span><span data-depuis="1.3.1" hidden>À partir de la 1.3, Anomaly se met à jour tout seul : la nouvelle version est téléchargée, vérifiée, puis installée quand tu le fermes. Tu as la 1.2 ou plus ancien ? Installe la 1.3 par-dessus, une dernière fois à la main : tes données sont conservées.</span></p>
           </article>
           <article class="carte-info reveal">
             <span class="pastille"><svg class="ic" aria-hidden="true"><use href="/icones.svg#i-fichier"/></svg></span>
@@ -216,11 +229,11 @@
       </nav>
       <nav class="pied-colonne" aria-labelledby="pied-aide">
         <p class="pied-titre" id="pied-aide">Aide</p>
-        <ul><li><a href="/telecharger/">Télécharger</a></li><li><a href="/telecharger/#verification">Vérifier son fichier</a></li><li><a href="/faq/">FAQ</a></li></ul>
+        <ul><li><a href="/telecharger/">Télécharger</a></li><li><a href="/telecharger/#verification">Vérifier son fichier</a></li><li><a href="/faq/">FAQ</a></li><li><a href="https://github.com/Lucas66555/anomaly-releases/issues" rel="noopener">Signaler un problème<svg class="ic mini" aria-hidden="true"><use href="/icones.svg#i-externe"/></svg></a></li></ul>
       </nav>
       <nav class="pied-colonne" aria-labelledby="pied-projet">
         <p class="pied-titre" id="pied-projet">Projet</p>
-        <ul><li><a href="https://github.com/Lucas66555/anomaly-releases/releases" rel="noopener">Versions sur GitHub<svg class="ic mini" aria-hidden="true"><use href="/icones.svg#i-externe"/></svg></a></li><li><a href="/mentions.html">Mentions légales et licences</a></li></ul>
+        <ul><li><a href="https://github.com/Lucas66555/anomaly-releases/releases" rel="noopener">Versions sur GitHub<svg class="ic mini" aria-hidden="true"><use href="/icones.svg#i-externe"/></svg></a></li><li><a href="/confidentialite/">Confidentialité</a></li><li><a href="/mentions.html">Mentions légales et licences</a></li><li><a href="/en/download/" lang="en" hreflang="en">English version</a></li></ul>
       </nav>
     </div>
     <div class="conteneur pied-bas">

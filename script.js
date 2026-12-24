@@ -6,6 +6,9 @@
   var disponible = url.length > 0;
   var apparence = window.AnomalyApparence;
 
+  var anglais = document.documentElement.lang === 'en';
+  function T(fr, en) { return anglais ? en : fr; }
+
   document.documentElement.classList.add('js');
 
   // --- Boutons de téléchargement ---
@@ -17,8 +20,7 @@
     } else {
       bouton.classList.add('indisponible');
       bouton.setAttribute('aria-disabled', 'true');
-      bouton.setAttribute('href', '/telecharger/');
-      if (label) label.textContent = 'Bientôt disponible';
+      if (label) label.textContent = T('Bientôt disponible', 'Coming soon');
     }
   });
 
@@ -31,10 +33,15 @@
     document.querySelectorAll('[data-' + cle + ']').forEach(function (el) { el.textContent = valeur; });
     document.querySelectorAll('[data-' + cle + '-wrap]').forEach(function (el) { el.hidden = false; });
   }
-  afficherInfo('size', cfg.taille);
-  afficherInfo('date', cfg.dateSortie);
+  function dateLisible(texte) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(texte || '')) return texte;
+    return new Date(texte + 'T12:00:00').toLocaleDateString(T('fr-FR', 'en-US'), { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+  afficherInfo('size', anglais ? (cfg.taille || '').replace(/Mo$/, 'MB') : cfg.taille);
+  afficherInfo('date', dateLisible(cfg.dateSortie));
 
-  // --- Versions 1.1 et 1.2 : « en préparation » tant que config.js annonce une version plus ancienne ---
+  // --- Textes liés à une version : data-depuis="1.3.1" s'affiche dès que config.js annonce la 1.3.1
+  //     ou plus, data-avant="1.3.1" jusque-là. ---
   function versionAuMoins(version, reference) {
     var a = String(version || '0').split('.').map(Number);
     var b = reference.split('.').map(Number);
@@ -44,12 +51,8 @@
     }
     return true;
   }
-  var sortie11 = versionAuMoins(cfg.version, '1.1.0');
-  document.querySelectorAll('[data-avant-1-1]').forEach(function (el) { el.hidden = sortie11; });
-  document.querySelectorAll('[data-apres-1-1]').forEach(function (el) { el.hidden = !sortie11; });
-  var sortie12 = versionAuMoins(cfg.version, '1.2.0');
-  document.querySelectorAll('[data-avant-1-2]').forEach(function (el) { el.hidden = sortie12; });
-  document.querySelectorAll('[data-apres-1-2]').forEach(function (el) { el.hidden = !sortie12; });
+  document.querySelectorAll('[data-depuis]').forEach(function (el) { el.hidden = !versionAuMoins(cfg.version, el.getAttribute('data-depuis')); });
+  document.querySelectorAll('[data-avant]').forEach(function (el) { el.hidden = versionAuMoins(cfg.version, el.getAttribute('data-avant')); });
 
   // --- Notification, comme dans le navigateur ---
   var notification = document.getElementById('notification');
@@ -75,9 +78,9 @@
     if (copier && navigator.clipboard) {
       copier.addEventListener('click', function () {
         navigator.clipboard.writeText(sha).then(function () {
-          notifier('Empreinte copiée');
+          notifier(T('Empreinte copiée', 'Fingerprint copied'));
         }).catch(function () {
-          notifier('Copie impossible : sélectionne l’empreinte à la main');
+          notifier(T('Copie impossible : sélectionne l’empreinte à la main', 'Couldn’t copy: select the fingerprint by hand'));
         });
       });
     } else if (copier) {
@@ -97,16 +100,15 @@
     });
   }
 
-  // --- Galerie de la version 1.1 ---
+  // --- Galerie de captures ---
   var grande = document.getElementById('galerie-image');
   var choixGalerie = document.querySelectorAll('.galerie .segment');
   choixGalerie.forEach(function (lien) {
     lien.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0 || !grande) return;
       e.preventDefault();
-      var nom = lien.getAttribute('data-capture');
-      grande.setAttribute('data-sombre', '/captures/' + nom + '.webp');
-      grande.setAttribute('data-clair', '/captures/' + nom + '-clair.webp');
+      grande.setAttribute('data-sombre', lien.getAttribute('data-sombre'));
+      grande.setAttribute('data-clair', lien.getAttribute('data-clair'));
       grande.alt = lien.getAttribute('data-alt') || '';
       choixGalerie.forEach(function (autre) {
         var actif = autre === lien;
@@ -134,7 +136,7 @@
     });
     var bouton = document.getElementById('bouton-theme');
     if (bouton) {
-      var texte = etat.theme === 'clair' ? 'Passer au thème sombre' : 'Passer au thème clair';
+      var texte = etat.theme === 'clair' ? T('Passer au thème sombre', 'Switch to dark theme') : T('Passer au thème clair', 'Switch to light theme');
       bouton.setAttribute('aria-label', texte);
       bouton.setAttribute('title', texte);
     }
@@ -167,7 +169,7 @@
       menuOuvert = ouvrir;
       menu.hidden = !ouvrir;
       boutonMenu.setAttribute('aria-expanded', ouvrir ? 'true' : 'false');
-      boutonMenu.setAttribute('aria-label', ouvrir ? 'Fermer le menu' : 'Ouvrir le menu');
+      boutonMenu.setAttribute('aria-label', ouvrir ? T('Fermer le menu', 'Close the menu') : T('Ouvrir le menu', 'Open the menu'));
       document.documentElement.classList.toggle('menu-ouvert', ouvrir);
       // Le contenu caché derrière le menu ne doit pas recevoir le focus clavier.
       derriere.forEach(function (el) { el.inert = ouvrir; });

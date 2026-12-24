@@ -1,9 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://navigateuranomaly.netlify.app/</loc></url>
-  <url><loc>https://navigateuranomaly.netlify.app/fonctionnalites/</loc></url>
-  <url><loc>https://navigateuranomaly.netlify.app/nouveautes/</loc></url>
-  <url><loc>https://navigateuranomaly.netlify.app/telecharger/</loc></url>
-  <url><loc>https://navigateuranomaly.netlify.app/faq/</loc></url>
-  <url><loc>https://navigateuranomaly.netlify.app/feuille-de-route/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://navigateuranomaly.netlify.app/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://navigateuranomaly.netlify.app/"/><xhtml:link rel="alternate" hreflang="en" href="https://navigateuranomaly.netlify.app/en/"/></url>
+  <url><loc>https://navigateuranomaly.netlify.app/en/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://navigateuranomaly.netlify.app/"/><xhtml:link rel="alternate" hreflang="en" href="https://navigateuranomaly.netlify.app/en/"/></url>
+  <url><loc>https://navigateuranomaly.netlify.app/fonctionnalites/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://navigateuranomaly.netlify.app/fonctionnalites/"/><xhtml:link rel="alternate" hreflang="en" href="https://navigateuranomaly.netlify.app/en/features/"/></url>
+  <url><loc>https://navigateuranomaly.netlify.app/en/features/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://navigateuranomaly.netlify.app/fonctionnalites/"/><xhtml:link rel="alternate" hreflang="en" href="https://navigateuranomaly.netlify.app/en/features/"/></url>
+  <url><loc>https://navigateuranomaly.netlify.app/nouveautes/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://navigateuranomaly.netlify.app/nouveautes/"/><xhtml:link rel="alternate" hreflang="en" href="https://navigateuranomaly.netlify.app/en/whats-new/"/></url>
+  <url><loc>https://navigateuranomaly.netlify.app/en/whats-new/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://navigateuranomaly.netlify.app/nouveautes/"/><xhtml:link rel="alternate" hreflang="en" href="https://navigateuranomaly.netlify.app/en/whats-new/"/></url>
+  <url><loc>https://navigateuranomaly.netlify.app/telecharger/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://navigateuranomaly.netlify.app/telecharger/"/><xhtml:link rel="alternate" hreflang="en" href="https://navigateuranomaly.netlify.app/en/download/"/></url>
+  <url><loc>https://navigateuranomaly.netlify.app/en/download/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://navigateuranomaly.netlify.app/telecharger/"/><xhtml:link rel="alternate" hreflang="en" href="https://navigateuranomaly.netlify.app/en/download/"/></url>
+  <url><loc>https://navigateuranomaly.netlify.app/faq/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://navigateuranomaly.netlify.app/faq/"/><xhtml:link rel="alternate" hreflang="en" href="https://navigateuranomaly.netlify.app/en/faq/"/></url>
+  <url><loc>https://navigateuranomaly.netlify.app/en/faq/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://navigateuranomaly.netlify.app/faq/"/><xhtml:link rel="alternate" hreflang="en" href="https://navigateuranomaly.netlify.app/en/faq/"/></url>
+  <url><loc>https://navigateuranomaly.netlify.app/feuille-de-route/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://navigateuranomaly.netlify.app/feuille-de-route/"/><xhtml:link rel="alternate" hreflang="en" href="https://navigateuranomaly.netlify.app/en/roadmap/"/></url>
+  <url><loc>https://navigateuranomaly.netlify.app/en/roadmap/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://navigateuranomaly.netlify.app/feuille-de-route/"/><xhtml:link rel="alternate" hreflang="en" href="https://navigateuranomaly.netlify.app/en/roadmap/"/></url>
+  <url><loc>https://navigateuranomaly.netlify.app/confidentialite/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://navigateuranomaly.netlify.app/confidentialite/"/><xhtml:link rel="alternate" hreflang="en" href="https://navigateuranomaly.netlify.app/en/privacy/"/></url>
+  <url><loc>https://navigateuranomaly.netlify.app/en/privacy/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://navigateuranomaly.netlify.app/confidentialite/"/><xhtml:link rel="alternate" hreflang="en" href="https://navigateuranomaly.netlify.app/en/privacy/"/></url>
 </urlset>
