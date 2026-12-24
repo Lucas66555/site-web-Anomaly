@@ -40,8 +40,8 @@
   afficherInfo('size', anglais ? (cfg.taille || '').replace(/Mo$/, 'MB') : cfg.taille);
   afficherInfo('date', dateLisible(cfg.dateSortie));
 
-  // --- Textes liés à une version : data-depuis="1.3.0" s'affiche dès que config.js annonce la 1.3.0
-  //     ou plus, data-avant="1.3.0" jusque-là. ---
+  // --- Textes liés à une version : data-depuis="1.3.1" s'affiche dès que config.js annonce la 1.3.1
+  //     ou plus, data-avant="1.3.1" jusque-là. ---
   function versionAuMoins(version, reference) {
     var a = String(version || '0').split('.').map(Number);
     var b = reference.split('.').map(Number);

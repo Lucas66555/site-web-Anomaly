@@ -13,7 +13,7 @@ import sys
 import gabarit as g
 from gabarit import L, avant, bouton, capture, carte_info, coches, depuis, entete_section, ic, intertitre, lien_externe, nom, nouveaute, suite, tete_page, url
 
-V = '1.3.0'  # version que ces pages présentent comme la nouveauté
+V = '1.3.1'  # version que ces pages présentent comme la nouveauté
 VERSIONS = [('1.2.0', '2026-12-18'), ('1.1.1', '2026-12-18'), ('1.0.0', '2026-11-17')]
 MOIS = {'fr': ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
         'en': ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']}
@@ -206,6 +206,8 @@ def nouveautes():
         L('Fermer Anomaly pendant un téléchargement demande confirmation.', 'Closing Anomaly during a download now asks for confirmation.'),
         L('Les fenêtres ouvertes par un site sans que tu cliques sont bloquées.', 'Windows a site opens without you clicking are blocked.'),
         L('Le partage d’écran et les sites protégés par mot de passe fonctionnent.', 'Screen sharing and password-protected sites work.'),
+        L('Les sites pouvaient croire que tu avais refusé leurs notifications, ta caméra ou ta position sans t’avoir rien demandé : ils te posent maintenant la question.', 'Sites could believe you had refused notifications, camera or location without ever asking: they now ask you.'),
+        L('Les outils de développement (F12) s’ouvrent dans la fenêtre, en français ; les questions et les listes suivent ton thème.', 'Developer tools (F12) open inside the window; dialogs and lists follow your theme.'),
         L('Les cookies sont chiffrés sur le disque, et un site ne peut plus reconnaître Anomaly à ses fichiers internes.', 'Cookies are encrypted on disk, and a site can no longer recognize Anomaly by its internal files.'),
         L('Le moteur passe à Chromium 156, avec ses corrections de sécurité.', 'The engine moves to Chromium 156, with its security fixes.'),
     ]
