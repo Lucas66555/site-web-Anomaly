@@ -382,7 +382,7 @@ def telecharger():
         </div>
 
         <div class="grille-cartes trois grille-infos">
-{carte_info('i-ecran', L('Configuration', 'Requirements'), L('Windows 10 ou 11, 64 bits. Le téléchargement pèse environ <span data-size>115 Mo</span>. Pas de version pour Mac, Linux ni téléphone pour l’instant.', 'Windows 10 or 11, 64-bit. The download is about <span data-size>115 MB</span>. No version for Mac, Linux or phones for now.'))}
+{carte_info('i-ecran', L('Configuration', 'Requirements'), L('Windows 10 ou 11, 64 bits. Le téléchargement pèse environ <span data-size>117 Mo</span>. Pas de version pour Mac, Linux ni téléphone pour l’instant.', 'Windows 10 or 11, 64-bit. The download is about <span data-size>117 MB</span>. No version for Mac, Linux or phones for now.'))}
 {carte_info('i-recharger', L('Mettre à jour', 'Update'), mise_a_jour())}
 {carte_info('i-fichier', L('Désinstaller', 'Uninstall'), L('Comme n’importe quel logiciel : Paramètres Windows → Applications → Anomaly → Désinstaller.', 'Like any other software: Windows Settings → Apps → Anomaly → Uninstall.'))}
         </div>
